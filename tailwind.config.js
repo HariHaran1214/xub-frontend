@@ -5,49 +5,38 @@ export default {
     theme: {
         extend: {
             colors: {
-                'xub-bg': '#0D0D0D',
-                'xub-surface': '#1A1A2E',
-                'xub-card': '#16213E',
-                'xub-border': '#2A2A4A',
-                'xub-teal': '#00C9A7',
-                'xub-teal-hover': '#00E5BE',
-                'xub-teal-dim': 'rgba(0, 201, 167, 0.15)',
-                'xub-purple': '#7C3AED',
-                'xub-purple-dim': 'rgba(124, 58, 237, 0.15)',
+                'xub-bg': '#0A0F0F',
+                'xub-surface': '#0D1117',
+                'xub-card': '#12191D',
+                'xub-border': 'rgba(255, 255, 255, 0.10)',
+                'xub-teal': '#00C2A8',
+                'xub-teal-hover': '#00BFA5',
+                'xub-teal-dim': 'rgba(0, 194, 168, 0.14)',
+                'xub-purple': '#00C2A8',
+                'xub-purple-dim': 'rgba(0, 194, 168, 0.12)',
                 'xub-amber': '#F59E0B',
-                'xub-amber-dim': 'rgba(245, 158, 11, 0.15)',
-                'xub-blue': '#3B82F6',
-                'xub-blue-dim': 'rgba(59, 130, 246, 0.15)',
+                'xub-amber-dim': 'rgba(245, 158, 11, 0.14)',
+                'xub-blue': '#00C2A8',
+                'xub-blue-dim': 'rgba(0, 194, 168, 0.12)',
                 'xub-red': '#EF4444',
-                'xub-text': '#E2E8F0',
-                'xub-text-muted': '#94A3B8',
+                'xub-text': '#FFFFFF',
+                'xub-text-muted': '#A0AEC0',
             },
             fontFamily: {
-                sans: ['Inter', 'system-ui', 'sans-serif'],
-                display: ['Outfit', 'system-ui', 'sans-serif'],
+                sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                display: ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', 'Inter', 'Helvetica', 'sans-serif'],
             },
             backgroundImage: {
-                'gradient-radial': 'radial-gradient(ellipse at center, var(--tw-gradient-stops))',
-                'glow-teal': 'radial-gradient(circle at 50% 0%, rgba(0, 201, 167, 0.15), transparent 70%)',
-                'glow-purple': 'radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.15), transparent 70%)',
+                'hero-teal': 'radial-gradient(ellipse at 70% 35%, rgba(0, 194, 168, 0.28), rgba(0, 194, 168, 0.06) 45%, transparent 72%)',
+                'glow-teal': 'radial-gradient(circle at 50% 0%, rgba(0, 194, 168, 0.16), transparent 68%)',
             },
             animation: {
-                'float': 'float 6s ease-in-out infinite',
-                'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
-                'slide-up': 'slideUp 0.5s ease-out',
-                'fade-in': 'fadeIn 0.3s ease-out',
+                'fade-in': 'fadeIn 0.25s ease-out',
+                'slide-up': 'slideUp 0.4s ease-out',
             },
             keyframes: {
-                float: {
-                    '0%, 100%': { transform: 'translateY(0px)' },
-                    '50%': { transform: 'translateY(-20px)' },
-                },
-                pulseGlow: {
-                    '0%, 100%': { boxShadow: '0 0 10px rgba(0, 201, 167, 0.3)' },
-                    '50%': { boxShadow: '0 0 25px rgba(0, 201, 167, 0.6)' },
-                },
                 slideUp: {
-                    from: { transform: 'translateY(20px)', opacity: '0' },
+                    from: { transform: 'translateY(16px)', opacity: '0' },
                     to: { transform: 'translateY(0)', opacity: '1' },
                 },
                 fadeIn: {
@@ -58,4 +47,4 @@ export default {
         },
     },
     plugins: [],
-}
+};

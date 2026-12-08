@@ -28,23 +28,23 @@ export default function LoginPage() {
     return (
         <div className="min-h-screen bg-xub-bg">
             <Navbar />
-            <div className="flex items-center justify-center min-h-screen px-4 pt-16">
+            <div className="flex items-center justify-center min-h-screen px-4 pt-20 pb-10">
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
                     className="w-full max-w-md"
                 >
                     <div className="glass-card p-8">
-                        <div className="text-center mb-8">
+                        <div className="text-center mb-7">
                             <h1 className="text-3xl font-bold font-display mb-2">Welcome Back</h1>
-                            <p className="text-xub-text-muted">Sign in to your XUB account</p>
+                            <p className="text-sm text-xub-text-muted">Sign in to your XUB workspace</p>
                         </div>
 
-                        <form onSubmit={handleSubmit} className="space-y-5">
+                        <form onSubmit={handleSubmit} className="space-y-4">
                             <div>
-                                <label className="block text-sm font-medium text-xub-text-muted mb-2">Email</label>
+                                <label className="block text-xs font-medium text-xub-text-muted mb-1.5">Email</label>
                                 <div className="relative">
-                                    <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-xub-text-muted" />
+                                    <Mail size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-xub-text-muted" />
                                     <input
                                         type="email"
                                         value={email}
@@ -57,9 +57,9 @@ export default function LoginPage() {
                             </div>
 
                             <div>
-                                <label className="block text-sm font-medium text-xub-text-muted mb-2">Password</label>
+                                <label className="block text-xs font-medium text-xub-text-muted mb-1.5">Password</label>
                                 <div className="relative">
-                                    <Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-xub-text-muted" />
+                                    <Lock size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-xub-text-muted" />
                                     <input
                                         type={showPassword ? 'text' : 'password'}
                                         value={password}
@@ -71,9 +71,9 @@ export default function LoginPage() {
                                     <button
                                         type="button"
                                         onClick={() => setShowPassword(!showPassword)}
-                                        className="absolute right-4 top-1/2 -translate-y-1/2 text-xub-text-muted hover:text-xub-text"
+                                        className="absolute right-4 top-1/2 -translate-y-1/2 text-xub-text-muted hover:text-white"
                                     >
-                                        {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                                        {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
                                     </button>
                                 </div>
                             </div>
@@ -81,7 +81,7 @@ export default function LoginPage() {
                             <button
                                 type="submit"
                                 disabled={isLoading}
-                                className="btn-primary w-full flex items-center justify-center gap-2 disabled:opacity-50"
+                                className="btn-primary w-full flex items-center justify-center gap-2"
                             >
                                 {isLoading ? (
                                     <div className="w-5 h-5 border-2 border-black/30 border-t-black rounded-full animate-spin" />
@@ -89,18 +89,17 @@ export default function LoginPage() {
                             </button>
                         </form>
 
-                        <div className="glow-line mt-8 mb-6" />
+                        <div className="glow-line mt-7 mb-5" />
 
                         <p className="text-center text-sm text-xub-text-muted">
                             Don't have an account?{' '}
-                            <Link to="/choose-path" className="text-xub-teal hover:text-xub-teal-hover font-medium">
+                            <Link to="/choose-path" className="text-xub-teal hover:underline font-medium">
                                 Get Started
                             </Link>
                         </p>
 
-                        {/* Demo section */}
-                        <div className="mt-6 p-4 rounded-xl bg-xub-bg/50 border border-xub-border/30">
-                            <p className="text-xs text-xub-text-muted mb-3 font-medium">Quick Demo Login:</p>
+                        <div className="mt-6 p-4 rounded-[12px] bg-xub-surface/80 border border-white/10">
+                            <p className="text-xs text-xub-text-muted mb-3 font-medium">Quick Demo Accounts (Password123!):</p>
                             <div className="grid grid-cols-2 gap-2">
                                 {[
                                     { label: 'Investor', email: 'investor@xub.com' },
@@ -112,7 +111,7 @@ export default function LoginPage() {
                                         key={demo.email}
                                         type="button"
                                         onClick={() => { setEmail(demo.email); setPassword('Password123!'); }}
-                                        className="text-xs px-3 py-2 rounded-lg border border-xub-border/30 text-xub-text-muted hover:text-xub-teal hover:border-xub-teal/30 transition-colors"
+                                        className="text-xs px-3 py-2 rounded-[8px] border border-white/10 text-xub-text-muted hover:text-xub-teal hover:border-xub-teal/50 transition-colors"
                                     >
                                         {demo.label}
                                     </button>

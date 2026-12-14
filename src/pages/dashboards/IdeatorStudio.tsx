@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
-    Rocket, Send, Users, DollarSign, Bot, Plus,
+    Rocket, Send, Users, IndianRupee, Bot, Plus,
     CheckCircle2, Sparkles, Upload, X, Landmark
 } from 'lucide-react';
+import { formatInrText, InrAmount } from '../../utils/currency';
 import toast from 'react-hot-toast';
 import api from '../../lib/api';
 import { useAuthStore } from '../../store/authStore';
@@ -328,7 +329,7 @@ export default function IdeatorStudio() {
                             <div>
                                 <div className="flex justify-between text-xs mb-1.5">
                                     <span className="text-xub-text-muted">
-                                        Funded: <strong className="text-white">₹{(activeProject.fundedAmount || 0).toLocaleString('en-IN')}</strong> / ₹{activeProject.fundRequired.toLocaleString('en-IN')}
+                                        Funded: <strong className="text-white"><InrAmount value={activeProject.fundedAmount || 0} /></strong> / <InrAmount value={activeProject.fundRequired} />
                                     </span>
                                     <span className="text-xub-teal">
                                         Team: {activeProject.teamCount} executors onboarded
@@ -347,7 +348,7 @@ export default function IdeatorStudio() {
                                     <Users size={14} /> Get Executors
                                 </button>
                                 <button onClick={() => setShowFundModal(true)} className="btn-primary text-xs py-2 px-4 flex items-center gap-1.5">
-                                    <DollarSign size={14} /> Request Fund
+                                    <IndianRupee size={14} /> Request Fund
                                 </button>
                                 <button
                                     onClick={() => navigate(`/dashboard/ai-chat?projectId=${activeProject.id}&type=RESEARCH`)}
@@ -367,7 +368,7 @@ export default function IdeatorStudio() {
                                                     <span className="font-semibold text-white truncate">{m.title}</span>
                                                     <span className="text-[10px] text-xub-teal">{m.status}</span>
                                                 </div>
-                                                <p className="text-xub-text-muted">₹{m.fundAmount.toLocaleString('en-IN')}</p>
+                                                <p className="text-xub-text-muted"><InrAmount value={m.fundAmount} /></p>
                                             </div>
                                         ))}
                                     </div>
@@ -417,7 +418,7 @@ export default function IdeatorStudio() {
                                     <div key={tm.id} className="p-4 rounded-[10px] bg-xub-surface border border-white/10 flex items-center justify-between text-xs">
                                         <div>
                                             <p className="font-semibold text-white">{tm.executorName}</p>
-                                            <p className="text-xub-text-muted">{tm.roleTitle} · ₹{tm.budget.toLocaleString('en-IN')}</p>
+                                            <p className="text-xub-text-muted">{tm.roleTitle} · <InrAmount value={tm.budget} /></p>
                                         </div>
                                         <span className="badge-teal">{tm.status}</span>
                                     </div>
@@ -450,7 +451,7 @@ export default function IdeatorStudio() {
                                     <div>
                                         <p className="font-semibold text-white">{fr.projectName} — {fr.milestoneName || 'Milestone'}</p>
                                         <p className="text-xub-text-muted mt-0.5">
-                                            Amount: <span className="text-xub-teal font-semibold">₹{fr.amountRequested.toLocaleString('en-IN')}</span>
+                                            Amount: <span className="text-xub-teal font-semibold"><InrAmount value={fr.amountRequested} /></span>
                                             {fr.aiConfidenceScore != null && ` · AI Confidence: ${fr.aiConfidenceScore}%`}
                                         </p>
                                         {fr.rejectionReason && <p className="text-xub-red mt-1">Feedback: {fr.rejectionReason}</p>}
@@ -476,7 +477,7 @@ export default function IdeatorStudio() {
                             <select value={milestoneId} onChange={(e) => setMilestoneId(e.target.value)} className="input-field text-sm">
                                 <option value="">Select milestone</option>
                                 {(activeProject.milestones || []).map((m) => (
-                                    <option key={m.id} value={m.id}>{m.title} (₹{m.fundAmount.toLocaleString('en-IN')})</option>
+                                    <option key={m.id} value={m.id}>{m.title} ({formatInrText(m.fundAmount)})</option>
                                 ))}
                             </select>
                         </div>

@@ -20,7 +20,7 @@
   body {
     background-color: #0A0F0F;
     color: #FFFFFF;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Inter', 'Noto Sans', system-ui, -apple-system, sans-serif;
   }
 
   ::-webkit-scrollbar {
@@ -133,6 +133,18 @@
 
   .glow-line {
     @apply h-px bg-white/10;
+  }
+
+  .inr-symbol {
+    font-family: 'Noto Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    margin-right: 0.14em;
+    font-weight: inherit;
+  }
+
+  .inr-value {
+    font-family: 'Inter', 'Noto Sans', system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
   }
 }
 

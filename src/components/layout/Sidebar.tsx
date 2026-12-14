@@ -2,7 +2,7 @@ import { NavLink } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
 import {
     LayoutDashboard, Rocket, Wrench, Shield, MessageSquare,
-    TrendingUp, Briefcase, DollarSign, Users, FolderOpen,
+    TrendingUp, Briefcase, IndianRupee, Users, FolderOpen,
     Bell, Settings, Landmark
 } from 'lucide-react';
 
@@ -27,7 +27,7 @@ const roleNavItems: Record<string, { label: string; path: string; icon: React.Re
     EXECUTOR: [
         { label: 'Workshop', path: '/dashboard/executor', icon: <Wrench size={18} /> },
         { label: 'Task Board', path: '/dashboard/executor/tasks', icon: <Briefcase size={18} /> },
-        { label: 'Earnings & Certs', path: '/dashboard/executor/earnings', icon: <DollarSign size={18} /> },
+        { label: 'Earnings & Certs', path: '/dashboard/executor/earnings', icon: <IndianRupee size={18} /> },
         { label: 'Marketplace', path: '/dashboard/marketplace', icon: <FolderOpen size={18} /> },
         { label: 'AI Assistant', path: '/dashboard/ai-chat', icon: <MessageSquare size={18} /> },
         { label: 'Notifications', path: '/dashboard/notifications', icon: <Bell size={18} /> },
@@ -35,7 +35,7 @@ const roleNavItems: Record<string, { label: string; path: string; icon: React.Re
     ],
     EXPERT: [
         { label: 'Validation Queue', path: '/dashboard/expert', icon: <Shield size={18} /> },
-        { label: 'Earnings & Badges', path: '/dashboard/expert/earnings', icon: <DollarSign size={18} /> },
+        { label: 'Earnings & Badges', path: '/dashboard/expert/earnings', icon: <IndianRupee size={18} /> },
         { label: 'AI R&D Sessions', path: '/dashboard/ai-chat', icon: <MessageSquare size={18} /> },
         { label: 'Marketplace', path: '/dashboard/marketplace', icon: <FolderOpen size={18} /> },
         { label: 'Notifications', path: '/dashboard/notifications', icon: <Bell size={18} /> },

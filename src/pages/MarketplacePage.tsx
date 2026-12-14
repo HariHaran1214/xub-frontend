@@ -4,6 +4,7 @@ import { Search, SlidersHorizontal, ExternalLink, Shield, Users, X, Bot } from '
 import toast from 'react-hot-toast';
 import api from '../lib/api';
 import type { ProjectDto } from '../types';
+import { InrAmount } from '../utils/currency';
 
 export default function MarketplacePage() {
     const navigate = useNavigate();
@@ -138,8 +139,8 @@ export default function MarketplacePage() {
 
                                 <div>
                                     <div className="flex justify-between text-xs text-xub-text-muted mb-1">
-                                        <span>Funded: ₹{(p.fundedAmount || 0).toLocaleString('en-IN')}</span>
-                                        <span>Goal: ₹{p.fundRequired.toLocaleString('en-IN')}</span>
+                                        <span>Funded: <InrAmount value={p.fundedAmount || 0} /></span>
+                                        <span>Goal: <InrAmount value={p.fundRequired} /></span>
                                     </div>
                                     <div className="h-1.5 bg-white/10 rounded-full overflow-hidden mb-4">
                                         <div className="h-full bg-xub-teal rounded-full" style={{ width: `${pct}%` }} />
@@ -183,7 +184,7 @@ export default function MarketplacePage() {
                         <div className="grid sm:grid-cols-3 gap-3 mb-6">
                             <div className="p-3.5 rounded-[10px] bg-xub-surface border border-white/10">
                                 <p className="text-xs text-xub-text-muted">Fund Required</p>
-                                <p className="text-lg font-bold text-xub-teal">₹{selectedProject.fundRequired.toLocaleString('en-IN')}</p>
+                                <p className="text-lg font-bold text-xub-teal"><InrAmount value={selectedProject.fundRequired} /></p>
                             </div>
                             <div className="p-3.5 rounded-[10px] bg-xub-surface border border-white/10">
                                 <p className="text-xs text-xub-text-muted">AI / Expert Score</p>
@@ -223,7 +224,7 @@ export default function MarketplacePage() {
                                                 <p className="text-xub-text-muted">{m.description}</p>
                                             </div>
                                             <div className="text-right">
-                                                <p className="font-semibold text-xub-teal">₹{m.fundAmount.toLocaleString('en-IN')}</p>
+                                                <p className="font-semibold text-xub-teal"><InrAmount value={m.fundAmount} /></p>
                                                 <span className="text-[10px] text-xub-text-muted">{m.status}</span>
                                             </div>
                                         </div>

@@ -3,6 +3,7 @@ import { ShieldCheck, KeyRound, CreditCard, User, Download, CheckCircle2 } from 
 import toast from 'react-hot-toast';
 import api from '../lib/api';
 import { useAuthStore } from '../store/authStore';
+import { InrAmount } from '../utils/currency';
 
 export default function SettingsPage() {
     const { user, fetchMe } = useAuthStore();
@@ -269,7 +270,7 @@ export default function SettingsPage() {
                                 return (
                                     <div key={p.plan} className={`p-4 rounded-[12px] border ${isCurrent ? 'border-xub-teal bg-xub-teal-dim' : 'border-white/10 bg-xub-surface'}`}>
                                         <p className="text-xs font-semibold text-xub-teal">{p.label}</p>
-                                        <p className="text-xl font-bold mt-1 mb-3">₹{p.priceInr.toLocaleString('en-IN')}</p>
+                                        <p className="text-xl font-bold mt-1 mb-3"><InrAmount value={p.priceInr} /></p>
                                         <button
                                             disabled={isCurrent}
                                             onClick={() => activatePlan(p.plan)}
@@ -289,7 +290,7 @@ export default function SettingsPage() {
                             <div className="space-y-2 text-xs">
                                 {subData.history.map((h: any) => (
                                     <div key={h.id} className="flex items-center justify-between p-3 rounded-[10px] bg-xub-surface border border-white/10">
-                                        <span>{h.plan} — ₹{Number(h.amountPaid || 0).toLocaleString('en-IN')}</span>
+                                        <span>{h.plan} — <InrAmount value={Number(h.amountPaid || 0)} /></span>
                                         <span className="text-xub-text-muted">{h.status}</span>
                                     </div>
                                 ))}

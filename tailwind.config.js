@@ -23,8 +23,8 @@ export default {
                 'xub-text-muted': '#A0AEC0',
             },
             fontFamily: {
-                sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-                display: ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', 'Inter', 'Helvetica', 'sans-serif'],
+                sans: ['Inter', '"Noto Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+                display: ['Inter', '"Noto Sans"', 'system-ui', '-apple-system', 'sans-serif'],
             },
             backgroundImage: {
                 'hero-teal': 'radial-gradient(ellipse at 70% 35%, rgba(0, 194, 168, 0.28), rgba(0, 194, 168, 0.06) 45%, transparent 72%)',

@@ -267,8 +267,8 @@ export default function LandingPage() {
                         <div className="glass-card p-7 flex flex-col justify-between">
                             <div>
                                 <span className="badge-teal">Investors</span>
-                                <h3 className="text-2xl font-bold font-display mt-3 mb-1">₹999<span className="text-sm font-normal text-xub-text-muted"> / month</span></h3>
-                                <p className="text-xs text-xub-text-muted mb-5">Quarterly ₹2,499 · Half-Yearly ₹4,499 · Yearly ₹7,999</p>
+                                <h3 className="text-2xl font-bold font-display mt-3 mb-1"><span className="inr-value"><span className="inr-symbol">₹</span>999</span><span className="text-sm font-normal text-xub-text-muted"> / month</span></h3>
+                                <p className="text-xs text-xub-text-muted mb-5">Quarterly ₹{'\u2009'}2,499 · Half-Yearly ₹{'\u2009'}4,499 · Yearly ₹{'\u2009'}7,999</p>
                                 <ul className="space-y-2.5 text-sm text-xub-text-muted mb-6">
                                     <li className="flex items-center gap-2"><Check size={15} className="text-xub-teal" /> Expert-validated deal flow</li>
                                     <li className="flex items-center gap-2"><Check size={15} className="text-xub-teal" /> 70/30 milestone escrow control</li>
@@ -281,7 +281,7 @@ export default function LandingPage() {
                         <div className="glass-card p-7 flex flex-col justify-between border-xub-teal/40">
                             <div>
                                 <span className="badge-teal">Ideators</span>
-                                <h3 className="text-2xl font-bold font-display mt-3 mb-1">₹0 Upfront</h3>
+                                <h3 className="text-2xl font-bold font-display mt-3 mb-1"><span className="inr-value"><span className="inr-symbol">₹</span>0</span> Upfront</h3>
                                 <p className="text-xs text-xub-text-muted mb-5">30% share of first realized profit post-deployment</p>
                                 <ul className="space-y-2.5 text-sm text-xub-text-muted mb-6">
                                     <li className="flex items-center gap-2"><Check size={15} className="text-xub-teal" /> Zero equity dilution</li>
@@ -296,7 +296,7 @@ export default function LandingPage() {
                             <div>
                                 <span className="badge-teal">Executors & Experts</span>
                                 <h3 className="text-2xl font-bold font-display mt-3 mb-1">Earn First</h3>
-                                <p className="text-xs text-xub-text-muted mb-5">0% fee under ₹17,000 · 5% platform fee above ₹17,000</p>
+                                <p className="text-xs text-xub-text-muted mb-5">0% fee under ₹{'\u2009'}17,000 · 5% platform fee above ₹{'\u2009'}17,000</p>
                                 <ul className="space-y-2.5 text-sm text-xub-text-muted mb-6">
                                     <li className="flex items-center gap-2"><Check size={15} className="text-xub-teal" /> Real funded projects & certificates</li>
                                     <li className="flex items-center gap-2"><Check size={15} className="text-xub-teal" /> AI-guided Kanban tasks</li>

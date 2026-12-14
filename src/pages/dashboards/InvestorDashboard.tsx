@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
-    TrendingUp, DollarSign, Briefcase, Clock, ArrowUpRight,
+    TrendingUp, IndianRupee, Briefcase, Clock, ArrowUpRight,
     Check, X, Bot, Send, Eye, ShieldCheck, Crown, Lock
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../../lib/api';
 import { useAuthStore } from '../../store/authStore';
+import { formatInrText, InrAmount } from '../../utils/currency';
 import type { InvestorDashboard as DashboardType, ProjectDto, FundRequestDto } from '../../types';
 
 export default function InvestorDashboard() {
@@ -43,7 +44,7 @@ export default function InvestorDashboard() {
         loadDashboard();
     }, []);
 
-    const formatCurrency = (inr: number) => `₹${(inr || 0).toLocaleString('en-IN')}`;
+    const formatCurrency = (inr: number) => formatInrText(inr);
 
     const handleAskAi = (e: React.FormEvent) => {
         e.preventDefault();
@@ -170,19 +171,19 @@ export default function InvestorDashboard() {
                             <ArrowUpRight size={14} /> {data.monthlyChangePercent}%
                         </span>
                     </div>
-                    <p className="text-2xl font-bold font-display">{formatCurrency(data.portfolioValue)}</p>
+                    <p className="text-2xl font-bold font-display"><InrAmount value={data.portfolioValue} /></p>
                     <p className="text-xs text-xub-text-muted mt-1">Portfolio Value</p>
                 </div>
 
                 <div className="stat-card">
                     <div className="p-2.5 rounded-[10px] bg-xub-teal-dim text-xub-teal w-fit mb-3"><Lock size={20} /></div>
-                    <p className="text-2xl font-bold font-display">{formatCurrency(data.capitalInEscrow || 0)}</p>
+                    <p className="text-2xl font-bold font-display"><InrAmount value={data.capitalInEscrow || 0} /></p>
                     <p className="text-xs text-xub-text-muted mt-1">Capital Held in Escrow (70%)</p>
                 </div>
 
                 <div className="stat-card">
-                    <div className="p-2.5 rounded-[10px] bg-xub-teal-dim text-xub-teal w-fit mb-3"><DollarSign size={20} /></div>
-                    <p className="text-2xl font-bold font-display">{formatCurrency(data.capitalReleased || 0)}</p>
+                    <div className="p-2.5 rounded-[10px] bg-xub-teal-dim text-xub-teal w-fit mb-3"><IndianRupee size={20} /></div>
+                    <p className="text-2xl font-bold font-display"><InrAmount value={data.capitalReleased || 0} /></p>
                     <p className="text-xs text-xub-text-muted mt-1">Capital Released (30%+)</p>
                 </div>
 
@@ -283,8 +284,8 @@ export default function InvestorDashboard() {
                                 <p className="text-xs text-xub-text-muted mb-4 line-clamp-2">{project.description}</p>
                                 <div className="grid grid-cols-2 gap-2 text-xs mb-4">
                                     <div className="p-2.5 rounded-[8px] bg-xub-surface border border-white/10">
-                                        <span className="text-xub-text-muted block">Fund Required</span>
-                                        <span className="font-semibold text-white">{formatCurrency(project.fundRequired)}</span>
+                                        <span className="text-xub-text-muted block mb-0.5">Fund Required</span>
+                                        <span className="font-semibold text-white"><InrAmount value={project.fundRequired} /></span>
                                     </div>
                                     <div className="p-2.5 rounded-[8px] bg-xub-surface border border-white/10">
                                         <span className="text-xub-text-muted block">Risk / ROI</span>
@@ -449,7 +450,7 @@ export default function InvestorDashboard() {
                                 <div key={p.plan} className="p-4 rounded-[12px] bg-xub-surface border border-white/10 flex flex-col justify-between">
                                     <div>
                                         <p className="text-xs font-semibold text-xub-teal">{p.label}</p>
-                                        <p className="text-xl font-bold mt-1 mb-3">₹{p.price.toLocaleString('en-IN')}</p>
+                                        <p className="text-xl font-bold mt-1 mb-3"><InrAmount value={p.price} /></p>
                                     </div>
                                     <button onClick={() => activateSubscription(p.plan)} className="btn-primary text-xs py-2 w-full">
                                         Select

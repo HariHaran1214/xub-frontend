@@ -5,6 +5,7 @@ import {
 } from 'recharts';
 import toast from 'react-hot-toast';
 import api from '../../lib/api';
+import { formatInrText, InrAmount } from '../../utils/currency';
 
 const COLORS = ['#00C2A8', '#008C7A', '#38BDF8', '#A0AEC0'];
 
@@ -53,7 +54,7 @@ export default function InvestorPortfolioPage() {
                                         <Cell key={index} fill={COLORS[index % COLORS.length]} />
                                     ))}
                                 </Pie>
-                                <Tooltip formatter={(val: any) => `₹${Number(val).toLocaleString('en-IN')}`} />
+                                <Tooltip formatter={(val: any) => formatInrText(Number(val))} />
                             </PieChart>
                         </ResponsiveContainer>
                     </div>
@@ -67,7 +68,7 @@ export default function InvestorPortfolioPage() {
                                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.08)" />
                                 <XAxis dataKey="month" stroke="#A0AEC0" fontSize={12} />
                                 <YAxis stroke="#A0AEC0" fontSize={12} />
-                                <Tooltip formatter={(val: any) => `₹${Number(val).toLocaleString('en-IN')}`} />
+                                <Tooltip formatter={(val: any) => formatInrText(Number(val))} />
                                 <Area type="monotone" dataKey="projectedValue" stroke="#00C2A8" fill="rgba(0,194,168,0.2)" />
                                 <Area type="monotone" dataKey="deployed" stroke="#A0AEC0" fill="rgba(160,174,192,0.1)" />
                             </AreaChart>
@@ -97,9 +98,9 @@ export default function InvestorPortfolioPage() {
                                 <tr key={item.investmentId} className="border-b border-white/5 last:border-0">
                                     <td className="py-3 pr-4 font-semibold text-white">{item.projectTitle}</td>
                                     <td className="py-3 pr-4 text-xub-teal">{item.sector}</td>
-                                    <td className="py-3 pr-4">₹{Number(item.amountInvested).toLocaleString('en-IN')}</td>
-                                    <td className="py-3 pr-4 text-xub-teal">₹{Number(item.escrowHeld).toLocaleString('en-IN')}</td>
-                                    <td className="py-3 pr-4">₹{Number(item.escrowReleased).toLocaleString('en-IN')}</td>
+                                    <td className="py-3 pr-4"><InrAmount value={item.amountInvested} /></td>
+                                    <td className="py-3 pr-4 text-xub-teal"><InrAmount value={item.escrowHeld} /></td>
+                                    <td className="py-3 pr-4"><InrAmount value={item.escrowReleased} /></td>
                                     <td className="py-3"><span className="badge-teal">{item.projectStatus}</span></td>
                                 </tr>
                             ))}

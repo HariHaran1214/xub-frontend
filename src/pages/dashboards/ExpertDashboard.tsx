@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Shield, Brain, Check, X, Star, FileText, Clock, Award, DollarSign } from 'lucide-react';
+import { Shield, Brain, Check, X, Star, FileText, Clock, Award, IndianRupee } from 'lucide-react';
+import { InrAmount } from '../../utils/currency';
 import toast from 'react-hot-toast';
 import api from '../../lib/api';
 import { useAuthStore } from '../../store/authStore';
@@ -132,7 +133,7 @@ export default function ExpertDashboard() {
                 <div className="flex items-center gap-3">
                     <div className="px-4 py-2 rounded-[10px] bg-xub-surface border border-white/10 text-xs">
                         <span className="text-xub-text-muted mr-2">Balance:</span>
-                        <span className="text-xub-teal font-bold">₹{(earnings?.availableBalance || 0).toLocaleString('en-IN')}</span>
+                        <span className="text-xub-teal font-bold"><InrAmount value={earnings?.availableBalance || 0} /></span>
                     </div>
                     <button
                         onClick={() => { setWithdrawAmt(String(earnings?.availableBalance || 0)); setShowWithdraw(true); }}
@@ -149,7 +150,7 @@ export default function ExpertDashboard() {
                 <div className="stat-card"><Shield size={19} className="text-xub-teal mb-2" /><p className="text-xl font-bold">{earnings?.completedProjects || 0}</p><p className="text-xs text-xub-text-muted">Total Reviews</p></div>
                 <div className="stat-card"><Star size={19} className="text-xub-teal mb-2" /><p className="text-xl font-bold">{(earnings?.rating || 4.9).toFixed(1)}</p><p className="text-xs text-xub-text-muted">Rating</p></div>
                 <div className="stat-card"><Clock size={19} className="text-xub-teal mb-2" /><p className="text-xl font-bold">{pending.length}</p><p className="text-xs text-xub-text-muted">Pending Queue</p></div>
-                <div className="stat-card"><DollarSign size={19} className="text-xub-teal mb-2" /><p className="text-xl font-bold">₹{(earnings?.totalEarnings || 0).toLocaleString('en-IN')}</p><p className="text-xs text-xub-text-muted">Total Earned</p></div>
+                <div className="stat-card"><IndianRupee size={19} className="text-xub-teal mb-2" /><p className="text-xl font-bold"><InrAmount value={earnings?.totalEarnings || 0} /></p><p className="text-xs text-xub-text-muted">Total Earned</p></div>
             </div>
 
             {!isEarningsView && (
@@ -251,7 +252,7 @@ export default function ExpertDashboard() {
                                             </p>
                                         )}
                                         <div className="flex items-center justify-between mt-4 pt-3 border-t border-white/10">
-                                            <span className="text-xs text-xub-text-muted">by {p.ideatorName} · Ask ₹{p.fundRequired.toLocaleString('en-IN')}</span>
+                                            <span className="text-xs text-xub-text-muted">by {p.ideatorName} · Ask <InrAmount value={p.fundRequired} /></span>
                                             <div className="flex gap-2">
                                                 <button onClick={() => declineReview(p.projectId)} className="btn-ghost text-xs">Decline</button>
                                                 <button onClick={() => openReview(p)} className="btn-primary text-xs py-2 px-4 flex items-center gap-1.5">
@@ -304,7 +305,7 @@ export default function ExpertDashboard() {
                         {(earnings?.recentEarnings || []).map((e) => (
                             <div key={e.id} className="p-3 rounded-[10px] bg-xub-surface border border-white/10 flex justify-between">
                                 <span>{e.projectName || e.type}</span>
-                                <span className="text-xub-teal font-semibold">+₹{e.netAmount.toLocaleString('en-IN')}</span>
+                                <span className="text-xub-teal font-semibold"><InrAmount prefix="+" value={e.netAmount} /></span>
                             </div>
                         ))}
                     </div>

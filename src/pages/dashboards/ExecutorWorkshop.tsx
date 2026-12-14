@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
-    Wrench, CheckCircle2, Circle, Clock, DollarSign, Star,
+    Wrench, CheckCircle2, Circle, Clock, IndianRupee, Star,
     TrendingUp, Bot, Award, Sparkles, X, Check
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../../lib/api';
 import { useAuthStore } from '../../store/authStore';
+import { InrAmount } from '../../utils/currency';
 import type { EarningsResponse, TaskDto, TaskStep, TeamMemberDto } from '../../types';
 
 export default function ExecutorWorkshop() {
@@ -111,7 +112,7 @@ export default function ExecutorWorkshop() {
                 </div>
                 <div className="px-4 py-2 rounded-[10px] bg-xub-surface border border-white/10 text-xs">
                     <span className="text-xub-text-muted mr-2">Available Balance:</span>
-                    <span className="text-xub-teal font-bold">₹{(earnings?.availableBalance || 0).toLocaleString('en-IN')}</span>
+                    <span className="text-xub-teal font-bold"><InrAmount value={earnings?.availableBalance || 0} /></span>
                 </div>
             </div>
 
@@ -123,7 +124,7 @@ export default function ExecutorWorkshop() {
                         <div key={inv.id} className="p-3.5 rounded-[10px] bg-xub-surface border border-white/10 flex flex-wrap items-center justify-between gap-3">
                             <div className="text-xs">
                                 <p className="font-semibold text-white">{inv.projectTitle} — {inv.roleTitle}</p>
-                                <p className="text-xub-text-muted">Budget: ₹{inv.budget.toLocaleString('en-IN')}</p>
+                                <p className="text-xub-text-muted">Budget: <InrAmount value={inv.budget} /></p>
                             </div>
                             <div className="flex gap-2">
                                 <button onClick={() => respondInvite(inv.id, true)} className="btn-primary text-xs py-1.5 px-3.5 flex items-center gap-1">
@@ -140,14 +141,14 @@ export default function ExecutorWorkshop() {
             {!isTasksOnly && (
                 <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div className="stat-card">
-                        <DollarSign size={19} className="text-xub-teal mb-2" />
-                        <p className="text-xl font-bold font-display">₹{(earnings?.totalEarnings || 0).toLocaleString('en-IN')}</p>
+                        <IndianRupee size={19} className="text-xub-teal mb-2" />
+                        <p className="text-xl font-bold font-display"><InrAmount value={earnings?.totalEarnings || 0} /></p>
                         <p className="text-xs text-xub-text-muted">Total Net Earnings</p>
                     </div>
                     <div className="stat-card">
                         <TrendingUp size={19} className="text-xub-teal mb-2" />
-                        <p className="text-xl font-bold font-display">₹{(earnings?.totalFees || 0).toLocaleString('en-IN')}</p>
-                        <p className="text-xs text-xub-text-muted">Platform Fee (5% &gt; ₹17K)</p>
+                        <p className="text-xl font-bold font-display"><InrAmount value={earnings?.totalFees || 0} /></p>
+                        <p className="text-xs text-xub-text-muted">Platform Fee (5% &gt; ₹{'\u2009'}17K)</p>
                     </div>
                     <div className="stat-card">
                         <CheckCircle2 size={19} className="text-xub-teal mb-2" />
@@ -176,7 +177,7 @@ export default function ExecutorWorkshop() {
                                         <div>
                                             <span className="badge-teal">{proj.sector}</span>
                                             <h3 className="text-lg font-semibold text-white mt-2">{proj.projectTitle}</h3>
-                                            <p className="text-xs text-xub-text-muted">Role: {proj.roleTitle} · Budget: ₹{Number(proj.budget).toLocaleString('en-IN')}</p>
+                                            <p className="text-xs text-xub-text-muted">Role: {proj.roleTitle} · Budget: <InrAmount value={Number(proj.budget)} /></p>
                                         </div>
                                         <span className="text-xs font-semibold text-xub-teal">{proj.progress}%</span>
                                     </div>
@@ -184,7 +185,7 @@ export default function ExecutorWorkshop() {
                                         <div className="h-full bg-xub-teal rounded-full" style={{ width: `${proj.progress}%` }} />
                                     </div>
                                     <p className="text-xs text-xub-text-muted">
-                                        Next Milestone: <span className="text-white">{proj.nextMilestone}</span> (₹{Number(proj.nextMilestoneAmount || 0).toLocaleString('en-IN')})
+                                        Next Milestone: <span className="text-white">{proj.nextMilestone}</span> (<InrAmount value={Number(proj.nextMilestoneAmount || 0)} />)
                                     </p>
                                     <div className="flex gap-2">
                                         <button onClick={() => navigate('/dashboard/executor/tasks')} className="btn-primary text-xs py-2 px-4">
@@ -318,9 +319,9 @@ export default function ExecutorWorkshop() {
                                 <div key={e.id} className="p-3 rounded-[10px] bg-xub-surface border border-white/10 flex items-center justify-between">
                                     <div>
                                         <p className="font-semibold text-white">{e.projectName || e.type}</p>
-                                        <p className="text-xub-text-muted">Gross: ₹{e.amount.toLocaleString('en-IN')} · Fee: ₹{e.feeDeducted.toLocaleString('en-IN')}</p>
+                                        <p className="text-xub-text-muted">Gross: <InrAmount value={e.amount} /> · Fee: <InrAmount value={e.feeDeducted} /></p>
                                     </div>
-                                    <span className="text-xub-teal font-bold">+₹{e.netAmount.toLocaleString('en-IN')}</span>
+                                    <InrAmount value={e.netAmount} prefix="+" className="text-xub-teal font-bold" />
                                 </div>
                             ))}
                         </div>
@@ -357,7 +358,7 @@ export default function ExecutorWorkshop() {
                     <form onSubmit={handleWithdraw} className="glass-card max-w-sm w-full p-6 relative space-y-4">
                         <button type="button" onClick={() => setShowWithdraw(false)} className="absolute top-4 right-4 text-xub-text-muted hover:text-white"><X size={18} /></button>
                         <h3 className="text-lg font-bold font-display">Withdraw Earnings</h3>
-                        <p className="text-xs text-xub-text-muted">Available: ₹{(earnings?.availableBalance || 0).toLocaleString('en-IN')}</p>
+                        <p className="text-xs text-xub-text-muted">Available: <InrAmount value={earnings?.availableBalance || 0} /></p>
                         <input
                             type="number"
                             min={100}

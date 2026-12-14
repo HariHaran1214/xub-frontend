@@ -1,7 +1,8 @@
 import axios from 'axios';
 import { useAuthStore } from '../store/authStore';
 
-const baseUrl = (import.meta as any).env?.VITE_API_BASE_URL || '/api';
+const envBaseUrl = (import.meta as any).env?.VITE_API_BASE_URL;
+const baseUrl = envBaseUrl && !String(envBaseUrl).includes('railway.app') ? envBaseUrl : '/api';
 
 const api = axios.create({
     baseURL: baseUrl,

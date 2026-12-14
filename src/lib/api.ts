@@ -1,8 +1,11 @@
 import axios from 'axios';
 import { useAuthStore } from '../store/authStore';
 
+const envBaseUrl = (import.meta as any).env?.VITE_API_BASE_URL;
+const baseUrl = envBaseUrl && !String(envBaseUrl).includes('railway.app') ? envBaseUrl : '/api';
+
 const api = axios.create({
-    baseURL: (import.meta as any).env.VITE_API_BASE_URL || '/api',
+    baseURL: baseUrl,
     withCredentials: true,
     headers: {
         'Content-Type': 'application/json',
@@ -17,7 +20,6 @@ api.interceptors.response.use(
         if (error.response?.status === 401 && !originalRequest._retry) {
             originalRequest._retry = true;
             try {
-                const baseUrl = (import.meta as any).env.VITE_API_BASE_URL || '/api';
                 await axios.post(`${baseUrl}/auth/refresh`, {}, { withCredentials: true });
                 return api(originalRequest);
             } catch (refreshError) {

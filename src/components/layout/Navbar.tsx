@@ -140,14 +140,14 @@ export default function Navbar({ onDemoClick, onBlogClick, activeSection }: Navb
     const dashboardHome = user ? `/dashboard/${user.role.toLowerCase()}` : '/';
 
     return (
-        <nav className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-xl transition-colors ${!isAuthenticated ? 'bg-black/75 border-b border-white/[0.04]' : 'bg-xub-bg/90 border-b border-white/10'}`}>
-            <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
-                <div className="flex items-center justify-between h-20">
+        <nav className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-md transition-colors ${!isAuthenticated ? 'bg-black/25 border-b border-white/[0.04]' : 'bg-xub-bg/90 border-b border-white/10'}`}>
+            <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-[81px]">
+                <div className="flex items-center justify-between h-[84px] lg:h-[104px]">
                     <Link to={isAuthenticated ? dashboardHome : '/'} className="flex items-center">
-                        <XubLogo size={32} />
+                        <XubLogo size={40} />
                     </Link>
 
-                    <div className="hidden md:flex items-center gap-7 lg:gap-9">
+                    <div className="hidden md:flex items-center gap-6 lg:gap-11">
                         {!isAuthenticated ? (
                             <>
                                 {publicNavItems.map((item) => {
@@ -157,8 +157,8 @@ export default function Navbar({ onDemoClick, onBlogClick, activeSection }: Navb
                                             key={item.id}
                                             href={item.href}
                                             onClick={(e) => handlePublicNav(e, item)}
-                                            className={`text-[16px] font-normal transition-colors duration-200 ${
-                                                isActive ? 'text-xub-teal font-medium' : 'text-white/95 hover:text-xub-teal'
+                                            className={`text-[18px] lg:text-[25px] leading-none font-normal transition-colors duration-200 whitespace-nowrap ${
+                                                isActive ? 'text-xub-teal font-normal' : 'text-white hover:text-xub-teal'
                                             }`}
                                         >
                                             {item.label}
@@ -185,11 +185,11 @@ export default function Navbar({ onDemoClick, onBlogClick, activeSection }: Navb
                         {!isAuthenticated ? (
                             <button
                                 onClick={handleDemoTrigger}
-                                className="xub-demo-pill inline-flex items-center gap-2.5 pl-6 pr-2.5 py-2 rounded-full text-[15px] font-semibold text-white"
+                                className="xub-demo-pill inline-flex items-center gap-3 pl-7 lg:pl-9 pr-3 py-2.5 rounded-full text-[18px] lg:text-[21px] leading-none font-bold text-white"
                             >
                                 <span>Demo</span>
-                                <span className="w-7 h-7 rounded-full bg-white text-black flex items-center justify-center">
-                                    <Play size={12} fill="#00DFB7" className="text-xub-teal ml-0.5" />
+                                <span className="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center flex-shrink-0">
+                                    <Play size={13} fill="#00DFB7" className="text-xub-teal ml-0.5" />
                                 </span>
                             </button>
                         ) : (

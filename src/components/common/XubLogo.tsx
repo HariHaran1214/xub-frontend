@@ -19,7 +19,7 @@ export default function XubLogo({
                 draggable={false}
             />
             {showText && (
-                <span className="text-xl font-bold font-display tracking-tight text-white">
+                <span className="text-[22px] lg:text-[25px] font-bold font-display tracking-tight text-white leading-none">
                     XUB
                 </span>
             )}

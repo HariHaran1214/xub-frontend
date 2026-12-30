@@ -16,32 +16,32 @@ type RoleKey = 'INVESTOR' | 'IDEATOR' | 'EXECUTOR' | 'EXPERT';
 const trustFeatures = [
     {
         title: 'AI Pre-Scoring',
-        desc: 'Every project evaluated by AI for viability before human review',
+        desc: 'Every project is evaluated by AI for viability before human review.',
         icon: <Brain size={22} className="text-xub-teal flex-shrink-0" />,
     },
     {
         title: 'Expert Validation',
-        desc: 'Domain experts verify feasibility and market fit',
+        desc: 'Domain experts verify feasibility and market fit.',
         icon: <Shield size={22} className="text-xub-teal flex-shrink-0" />,
     },
     {
         title: '70/30 Escrow',
-        desc: '70% funds locked in escrow, released on each milestone',
+        desc: '70% of funds are locked in escrow and released at each milestone.',
         icon: <Lock size={22} className="text-xub-teal flex-shrink-0" />,
     },
     {
         title: 'AI Team Matching',
-        desc: 'Smart executor matching based on skills and project needs',
+        desc: 'Smart executor matching based on skills and project needs.',
         icon: <Users size={22} className="text-xub-teal flex-shrink-0" />,
     },
     {
         title: 'R&D AI Assistant',
-        desc: 'Research and development chat powered by Claude AI',
+        desc: 'Research and development chat powered by Claude AI.',
         icon: <Bot size={22} className="text-xub-teal flex-shrink-0" />,
     },
     {
         title: 'Real-time Tracking',
-        desc: 'Live milestone tracking with percentage-based progress',
+        desc: 'Live milestone tracking with percentage-based progress.',
         icon: <TrendingUp size={22} className="text-xub-teal flex-shrink-0" />,
     },
 ];
@@ -49,7 +49,7 @@ const trustFeatures = [
 const aiEnginesRow1 = [
     'Project Validation Agent',
     'Talent Matching Agent',
-    'Execution Modulariser',
+    'Execution Modularizer',
 ];
 
 const aiEnginesRow2 = [
@@ -71,8 +71,8 @@ const roleCards: {
         label: 'Investor',
         headlineBefore: 'Looking to ',
         highlight: 'invest',
-        headlineAfter: ' the right business?',
-        desc: 'Fund innovation with AI-backed insights and end to end secure transaction system',
+        headlineAfter: ' in the right business?',
+        desc: 'Fund innovation with AI-backed insights and an end-to-end secure transaction system.',
     },
     {
         id: 'IDEATOR',
@@ -80,23 +80,23 @@ const roleCards: {
         headlineBefore: 'Don’t know where to build your ',
         highlight: 'idea',
         headlineAfter: '?',
-        desc: 'Transform ideas into funded, staffed project without giving up equity',
+        desc: 'Transform ideas into funded, staffed projects without giving up equity.',
     },
     {
         id: 'EXECUTOR',
         label: 'Executor',
         headlineBefore: 'Get your first project to ',
         highlight: 'work',
-        headlineAfter: ' with.',
-        desc: 'Build projects with AI-guided tasks and get upgraded with portfolio and certificate',
+        headlineAfter: ' on.',
+        desc: 'Build projects with AI-guided tasks, a verified portfolio, and certification.',
     },
     {
         id: 'EXPERT',
         label: 'Expert',
         headlineBefore: 'Earn by evaluating projects with your ',
-        highlight: 'Expertise',
+        highlight: 'expertise',
         headlineAfter: '.',
-        desc: 'Review and validate projects in your field, earn per review and build a verified reputation',
+        desc: 'Review and validate projects in your field, earn per review, and build a verified reputation.',
     },
 ];
 
@@ -139,7 +139,7 @@ const pricingTabs: Record<RoleKey, {
                 <span className="text-white">“No listing fee. </span>
                 <span className="text-white/45">Nothing is owed </span>
                 <span className="text-white">until </span>
-                <span className="text-white/45">the project earns profit, and the terms are agreed before </span>
+                <span className="text-white/45">the project earns profit, and the terms are agreed upon before </span>
                 <span className="text-white">funding starts.”</span>
             </>
         ),
@@ -155,13 +155,13 @@ const pricingTabs: Record<RoleKey, {
     },
     EXECUTOR: {
         label: 'Executor',
-        summary: 'Gets platform support through project completion, journals workflows and decisions, and earns a score with certification.',
+        summary: 'Gets platform support through project completion, documents workflows and decisions, and earns a score with certification.',
         quote: (
             <>
                 <span className="text-white">“Free to join. </span>
                 <span className="text-white/45">Completed projects </span>
                 <span className="text-white">add to your portfolio </span>
-                <span className="text-white/45">and certificate. </span>
+                <span className="text-white/45">and earn you a certificate. </span>
                 <span className="text-white">A platform fee applies </span>
                 <span className="text-white/45">to earnings above prototype terms.”</span>
             </>
@@ -286,49 +286,56 @@ export default function LandingPage() {
             />
 
             {/* PAGE 1: HERO & STATS BAR */}
-            <section id="home" className="relative pt-32 sm:pt-36 pb-10 px-5 sm:px-8 lg:px-10 min-h-screen flex flex-col justify-between">
-                {/* Ambient emerald top glow behind navbar */}
+            <section id="home" className="relative pt-[104px] pb-12 px-5 sm:px-10 lg:px-[81px] min-h-screen flex flex-col justify-between">
+                {/* Ambient emerald top glow behind navbar (PDF-matched) */}
                 <div
-                    className="absolute inset-x-0 top-0 h-[340px] pointer-events-none"
-                    style={{ background: 'radial-gradient(ellipse 60% 70% at 50% 0%, rgba(0, 159, 130, 0.20), transparent 72%)' }}
+                    className="absolute inset-x-0 top-0 h-[380px] pointer-events-none"
+                    style={{ background: 'radial-gradient(ellipse 52% 90% at 50% 0%, rgba(0, 72, 65, 0.78) 0%, rgba(0, 38, 34, 0.48) 46%, transparent 80%)' }}
                 />
-                {/* Ambient emerald bottom glow behind stats row */}
+                {/* Seamless ambient emerald bottom glow centered behind stats row (#00514A -> #00312B -> transparent) */}
                 <div
-                    className="absolute inset-x-0 bottom-0 h-[180px] pointer-events-none"
-                    style={{ background: 'radial-gradient(ellipse 55% 85% at 50% 100%, rgba(0, 159, 130, 0.16), transparent 72%)' }}
+                    className="absolute inset-x-0 -bottom-[90px] h-[340px] pointer-events-none"
+                    style={{ background: 'radial-gradient(ellipse 46% 52% at 50% 50%, #00514A 0%, #00312B 36%, #001B16 64%, transparent 82%)' }}
                 />
 
-                <div className="relative max-w-[1280px] w-full mx-auto my-auto grid lg:grid-cols-12 gap-12 lg:gap-8 items-center py-8">
+                <div className="relative max-w-[1440px] w-full mx-auto my-auto grid lg:grid-cols-12 gap-12 lg:gap-8 items-center py-8">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
                         className="lg:col-span-6"
                     >
-                        <h1 className="text-[44px] sm:text-[58px] lg:text-[68px] font-bold font-display leading-[1.06] tracking-[-0.025em] mb-7">
+                        <h1 className="text-[44px] sm:text-[54px] lg:text-[60px] font-bold font-display leading-[1.0] tracking-[-0.02em] mb-7">
                             Where ideas
                             <br />
                             become
                             <br />
                             <span className="text-xub-teal">outcomes</span>.
                         </h1>
-                        <p className="text-[16px] sm:text-[18px] text-white/85 font-light max-w-[500px] leading-[1.6] mb-10">
-                            XUB brings investors, ideators and executors onto one platform. Funds sit in escrow and move only when an expert-verified milestone is complete.
+                        <p className="text-[17px] sm:text-[20px] text-white/90 font-light max-w-[530px] leading-[1.45] mb-10">
+                            XUB brings investors, ideators, and executors onto one platform. Funds sit in escrow and move only when an expert-verified milestone is complete.
                         </p>
 
                         <form
                             onSubmit={handleAskUnbound}
-                            className="xub-ask-pill rounded-full flex items-center gap-3 pl-5 pr-3 py-2.5 max-w-[500px] mb-5"
+                            className="xub-ask-pill rounded-full flex items-center gap-3.5 pl-6 pr-4 py-4 max-w-[535px] mb-5 relative"
                         >
                             <XubLogo size={26} showText={false} />
-                            <input
-                                type="text"
-                                value={askPrompt}
-                                onChange={(e) => setAskPrompt(e.target.value)}
-                                placeholder="Ask Unbound AI"
-                                aria-label="Ask Unbound AI"
-                                className="flex-1 bg-transparent text-[15px] text-white placeholder:text-white/60 placeholder:italic focus:outline-none min-w-0"
-                            />
+                            <div className="relative flex-1 min-w-0">
+                                {!askPrompt && (
+                                    <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center text-[15px] whitespace-nowrap select-none">
+                                        <span className="text-white font-medium mr-1.5">Ask</span>
+                                        <span className="text-white/60 italic font-light">Unbound AI</span>
+                                    </span>
+                                )}
+                                <input
+                                    type="text"
+                                    value={askPrompt}
+                                    onChange={(e) => setAskPrompt(e.target.value)}
+                                    aria-label="Ask Unbound AI"
+                                    className="w-full bg-transparent text-[15px] text-white focus:outline-none min-w-0"
+                                />
+                            </div>
                             <button
                                 type="submit"
                                 aria-label="Open Unbound AI"
@@ -338,7 +345,7 @@ export default function LandingPage() {
                             </button>
                         </form>
 
-                        <p className="text-[13px] text-white/75 font-light pl-1">
+                        <p className="text-[15px] text-white/85 font-light pl-1">
                             Free to join. Identity-verified members only.
                         </p>
                     </motion.div>
@@ -357,7 +364,7 @@ export default function LandingPage() {
                             <img
                                 src="/xub-logo.png"
                                 alt="XUB Brand Mark"
-                                className="relative w-[300px] sm:w-[390px] lg:w-[450px] h-auto object-contain select-none"
+                                className="relative w-[300px] sm:w-[390px] lg:w-[470px] h-auto object-contain select-none"
                                 draggable={false}
                             />
                         </div>
@@ -365,18 +372,18 @@ export default function LandingPage() {
                 </div>
 
                 {/* Live Stats Row */}
-                <div className="relative max-w-[1160px] w-full mx-auto pt-8 pb-4">
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-y-5 md:divide-x divide-white/60 text-center">
-                        <div className="px-4 py-1 text-[16px] sm:text-[18px] text-white font-normal">
+                <div className="relative max-w-[1280px] w-full mx-auto pt-10 pb-5">
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-y-5 md:divide-x divide-white/75 text-center items-center">
+                        <div className="px-4 py-2.5 text-[17px] sm:text-[20px] text-white font-normal">
                             {stats.projectsFunded}+ Projects Funded
                         </div>
-                        <div className="px-4 py-1 text-[16px] sm:text-[18px] text-white font-normal">
+                        <div className="px-4 py-2.5 text-[17px] sm:text-[20px] text-white font-normal">
                             {stats.investorsActive}+ Investors Active
                         </div>
-                        <div className="px-4 py-1 text-[16px] sm:text-[18px] text-white font-normal">
-                            {stats.executorsHired}+ Executors Valuated
+                        <div className="px-4 py-2.5 text-[17px] sm:text-[20px] text-white font-normal">
+                            {stats.executorsHired}+ Executors Evaluated
                         </div>
-                        <div className="px-4 py-1 text-[16px] sm:text-[18px] text-white font-normal">
+                        <div className="px-4 py-2.5 text-[17px] sm:text-[20px] text-white font-normal">
                             {stats.ideasValidated}+ Ideas Validated
                         </div>
                     </div>
@@ -384,9 +391,9 @@ export default function LandingPage() {
             </section>
 
             {/* PAGE 2: HOW IT WORKS */}
-            <section id="how-it-works" className="relative py-28 px-5 sm:px-8 lg:px-10">
-                <div className="max-w-[1180px] mx-auto">
-                    <h2 className="text-center text-[36px] sm:text-[48px] lg:text-[54px] font-bold font-display tracking-[-0.02em] mb-16">
+            <section id="how-it-works" className="relative py-28 px-5 sm:px-10 lg:px-[81px]">
+                <div className="max-w-[1240px] mx-auto">
+                    <h2 className="text-center text-[36px] sm:text-[48px] lg:text-[60px] leading-[1.08] font-bold font-display tracking-[-0.02em] mb-16">
                         Powered by <span className="text-xub-teal">Trust</span> &amp; <span className="text-xub-teal">Intelligence</span>
                     </h2>
 
@@ -394,33 +401,33 @@ export default function LandingPage() {
                         {trustFeatures.map((feat) => (
                             <div
                                 key={feat.title}
-                                className="xub-pdf-card px-7 py-10 text-center flex flex-col items-center justify-center min-h-[178px] hover:border-xub-teal/30 transition-colors"
+                                className="xub-pdf-card px-7 py-10 text-center flex flex-col items-center justify-center min-h-[180px] hover:border-xub-teal/30 transition-colors"
                             >
-                                <div className="inline-flex items-center gap-2.5 mb-4">
+                                <div className="inline-flex items-center gap-2.5 mb-3.5">
                                     {feat.icon}
-                                    <h3 className="text-[19px] font-semibold text-white">{feat.title}</h3>
+                                    <h3 className="text-[20px] font-semibold text-white">{feat.title}</h3>
                                 </div>
-                                <p className="text-[14px] text-white/75 font-light leading-[1.55] max-w-[270px]">
+                                <p className="text-[15px] text-white/75 font-light leading-[1.5] max-w-[290px]">
                                     {feat.desc}
                                 </p>
                             </div>
                         ))}
                     </div>
 
-                    <p className="text-center text-[15px] sm:text-[18px] text-white/90 font-normal">
-                        Every feature designed to maximize transparency, accountability, and intelligent execution.
+                    <p className="text-center text-[17px] sm:text-[20px] text-white/90 font-normal">
+                        Every feature is designed to maximize transparency, accountability, and intelligent execution.
                     </p>
                 </div>
             </section>
 
             {/* PAGE 3: OUR AI */}
-            <section id="our-ai" className="relative py-32 px-5 sm:px-8 lg:px-10 overflow-hidden">
+            <section id="our-ai" className="relative py-32 px-5 sm:px-10 lg:px-[81px]">
                 <div
-                    className="absolute inset-x-0 bottom-0 h-[260px] pointer-events-none"
-                    style={{ background: 'radial-gradient(ellipse 48% 80% at 50% 100%, rgba(0, 159, 130, 0.20), transparent 72%)' }}
+                    className="absolute inset-x-0 -bottom-[110px] h-[340px] pointer-events-none"
+                    style={{ background: 'radial-gradient(ellipse 46% 52% at 50% 50%, #004E47 0%, #002F2A 38%, #001814 66%, transparent 84%)' }}
                 />
-                <div className="relative max-w-[1100px] mx-auto text-center">
-                    <h2 className="text-[36px] sm:text-[48px] lg:text-[54px] font-bold font-display tracking-[-0.02em] mb-14">
+                <div className="relative max-w-[1180px] mx-auto text-center">
+                    <h2 className="text-[36px] sm:text-[48px] lg:text-[60px] leading-[1.08] font-bold font-display tracking-[-0.02em] mb-14">
                         Six Specialized <span className="text-xub-teal">AI Engines</span>
                     </h2>
 
@@ -428,7 +435,7 @@ export default function LandingPage() {
                         {aiEnginesRow1.map((name) => (
                             <span
                                 key={name}
-                                className="px-7 py-3.5 rounded-full border border-white/55 text-[15px] sm:text-[16px] text-white/95 font-normal bg-black/50"
+                                className="px-8 py-3.5 rounded-full border border-white/55 text-[17px] sm:text-[20px] text-white/95 font-normal bg-black/50"
                             >
                                 {name}
                             </span>
@@ -438,42 +445,42 @@ export default function LandingPage() {
                         {aiEnginesRow2.map((name) => (
                             <span
                                 key={name}
-                                className="px-7 py-3.5 rounded-full border border-white/55 text-[15px] sm:text-[16px] text-white/95 font-normal bg-black/50"
+                                className="px-8 py-3.5 rounded-full border border-white/55 text-[17px] sm:text-[20px] text-white/95 font-normal bg-black/50"
                             >
                                 {name}
                             </span>
                         ))}
                     </div>
 
-                    <p className="text-[16px] sm:text-[18px] text-white/85 font-light max-w-[780px] mx-auto leading-[1.6]">
+                    <p className="text-[17px] sm:text-[20px] text-white/85 font-light max-w-[900px] mx-auto leading-[1.5]">
                         Our AI engines streamline innovation from idea validation to execution through market intelligence, risk assessment, talent matching, and milestone verification.
                     </p>
                 </div>
             </section>
 
             {/* PAGE 4: ROLE — CHOOSE YOUR PATH */}
-            <section id="role" className="relative py-28 px-5 sm:px-8 lg:px-10 overflow-hidden">
+            <section id="role" className="relative py-28 px-5 sm:px-10 lg:px-[81px]">
                 <div
-                    className="absolute inset-x-0 bottom-0 h-[220px] pointer-events-none"
-                    style={{ background: 'radial-gradient(ellipse 45% 85% at 50% 100%, rgba(0, 159, 130, 0.16), transparent 72%)' }}
+                    className="absolute inset-x-0 -bottom-[120px] h-[320px] pointer-events-none"
+                    style={{ background: 'radial-gradient(ellipse 48% 52% at 50% 50%, #004E47 0%, #002F2A 38%, #001814 66%, transparent 84%)' }}
                 />
-                <div className="relative max-w-[1260px] mx-auto">
-                    <h2 className="text-[36px] sm:text-[48px] lg:text-[54px] font-bold font-display tracking-[-0.02em] mb-14">
-                        Choose your <span className="text-xub-teal">Path.</span>
+                <div className="relative max-w-[1280px] mx-auto">
+                    <h2 className="text-[36px] sm:text-[48px] lg:text-[60px] leading-[1.05] font-bold font-display tracking-[-0.02em] mb-14">
+                        Choose Your <span className="text-xub-teal">Path.</span>
                     </h2>
 
                     <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
                         {roleCards.map((role) => (
                             <div key={role.id} className="xub-role-card p-3.5 flex flex-col justify-between">
                                 <div>
-                                    <div className="xub-role-card-inner p-6 min-h-[164px] flex items-center mb-6">
-                                        <h3 className="text-[24px] sm:text-[26px] font-semibold leading-[1.2] text-white">
+                                    <div className="xub-role-card-inner p-6 min-h-[168px] flex items-center mb-6">
+                                        <h3 className="text-[26px] font-semibold leading-[1.18] text-white">
                                             {role.headlineBefore}
                                             <span className="text-xub-teal">{role.highlight}</span>
                                             {role.headlineAfter}
                                         </h3>
                                     </div>
-                                    <p className="px-2 text-[13.5px] text-white/65 font-light leading-[1.55] min-h-[76px]">
+                                    <p className="px-2 text-[13px] text-white/65 font-light leading-[1.5] min-h-[72px]">
                                         {role.desc}
                                     </p>
                                 </div>
@@ -481,14 +488,14 @@ export default function LandingPage() {
                                 <div className="px-2 pt-5 pb-3 mt-4 border-t border-white/75">
                                     <Link
                                         to={`/register?role=${role.id}`}
-                                        className="block text-[15px] font-semibold text-white hover:text-xub-teal transition-colors"
+                                        className="block text-[17px] font-semibold text-white hover:text-xub-teal transition-colors leading-snug"
                                     >
                                         Get Started as <span className="text-xub-teal">{role.label}</span>
                                     </Link>
                                     <button
                                         type="button"
                                         onClick={() => setShowDemo(true)}
-                                        className="mt-1 text-[13px] text-white/70 hover:text-white transition-colors"
+                                        className="mt-1 text-[13px] text-white/75 hover:text-white transition-colors"
                                     >
                                         or get a quick demo
                                     </button>
@@ -497,23 +504,23 @@ export default function LandingPage() {
                         ))}
                     </div>
 
-                    <p className="text-center text-[16px] sm:text-[18px] text-white/90 font-normal">
-                        Get your pricing by choosing the path of the role you are into.
+                    <p className="text-center text-[17px] sm:text-[20px] text-white/90 font-normal">
+                        See your pricing by choosing the path that fits your role.
                     </p>
                 </div>
             </section>
 
-            {/* PAGES 5–8: PRICING THAT FLOWS THE MONEY */}
-            <section id="pricing" className="relative py-28 px-5 sm:px-8 lg:px-10 overflow-hidden">
+            {/* PAGES 5–8: PRICING THAT FOLLOWS THE MONEY */}
+            <section id="pricing" className="relative py-28 px-5 sm:px-10 lg:px-[81px]">
                 <div
-                    className="absolute inset-x-0 top-0 h-[360px] pointer-events-none"
-                    style={{ background: 'radial-gradient(ellipse 65% 75% at 50% 10%, rgba(0, 159, 130, 0.22), transparent 72%)' }}
+                    className="absolute inset-x-0 -top-[60px] h-[440px] pointer-events-none"
+                    style={{ background: 'radial-gradient(ellipse 62% 58% at 50% 42%, #004A43 0%, #002A26 42%, transparent 80%)' }}
                 />
-                <div className="relative max-w-[1260px] mx-auto">
-                    <h2 className="text-[36px] sm:text-[48px] lg:text-[54px] font-bold font-display tracking-[-0.02em] mb-4">
-                        Pricing that flows the <span className="text-xub-teal">money</span>
+                <div className="relative max-w-[1280px] mx-auto">
+                    <h2 className="text-[36px] sm:text-[48px] lg:text-[60px] leading-[1.08] font-bold font-display tracking-[-0.02em] mb-4">
+                        Pricing that follows the <span className="text-xub-teal">money</span>
                     </h2>
-                    <p className="text-[16px] sm:text-[18px] text-white/85 font-light max-w-[640px] leading-[1.55] mb-10">
+                    <p className="text-[17px] sm:text-[20px] text-white/85 font-light max-w-[660px] leading-[1.45] mb-10">
                         One flow from the first investment to a verified outcome.
                         <br className="hidden sm:block" />
                         Each step shows what that role gets and what it gives back.
@@ -528,7 +535,7 @@ export default function LandingPage() {
                                     key={key}
                                     type="button"
                                     onClick={() => setActivePricingRole(key)}
-                                    className={`min-w-[140px] sm:min-w-[162px] px-7 py-2.5 rounded-full border text-[14px] transition-all duration-200 ${
+                                    className={`min-w-[152px] sm:min-w-[172px] px-7 py-2.5 rounded-full border text-[17px] transition-all duration-200 ${
                                         active
                                             ? 'border-white/75 text-xub-teal font-semibold bg-white/[0.03]'
                                             : 'border-white/40 text-white/85 font-normal hover:border-white/70 hover:text-white'
@@ -553,24 +560,24 @@ export default function LandingPage() {
                             <div className="lg:col-span-5">
                                 <div className="flex items-center gap-3 mb-3">
                                     <span className="w-[4px] h-7 bg-white rounded-full" />
-                                    <h3 className="text-[28px] sm:text-[32px] font-bold text-xub-teal leading-none">
+                                    <h3 className="text-[30px] font-bold text-xub-teal leading-none">
                                         {currentPricing.label}
                                     </h3>
                                 </div>
-                                <p className="text-[16px] sm:text-[18px] text-white/85 font-light leading-[1.55] max-w-[380px] mb-8">
+                                <p className="text-[17px] sm:text-[20px] text-white/85 font-light leading-[1.45] max-w-[390px] mb-8">
                                     {currentPricing.summary}
                                 </p>
                                 <button
                                     type="button"
                                     onClick={() => setPricingModalRole(activePricingRole)}
-                                    className="xub-detail-btn px-10 py-4 text-[16px] font-medium text-white"
+                                    className="xub-detail-btn px-10 py-4 text-[20px] font-medium text-white"
                                 >
                                     Get more details
                                 </button>
                             </div>
 
                             <div className="lg:col-span-7 lg:text-right">
-                                <blockquote className="text-[22px] sm:text-[27px] lg:text-[30px] font-normal leading-[1.4] tracking-[-0.01em] max-w-[660px] lg:ml-auto">
+                                <blockquote className="text-[21px] sm:text-[25px] font-normal leading-[1.38] tracking-[-0.01em] max-w-[660px] lg:ml-auto">
                                     {currentPricing.quote}
                                 </blockquote>
                             </div>
@@ -580,9 +587,9 @@ export default function LandingPage() {
             </section>
 
             {/* PAGE 9: TRUST & PROTECTION */}
-            <section className="relative py-28 px-5 sm:px-8 lg:px-10">
-                <div className="max-w-[1260px] mx-auto text-center">
-                    <h2 className="text-[36px] sm:text-[48px] lg:text-[54px] font-bold font-display tracking-[-0.02em] leading-[1.12] mb-16">
+            <section className="relative py-28 px-5 sm:px-10 lg:px-[81px]">
+                <div className="max-w-[1280px] mx-auto text-center">
+                    <h2 className="text-[36px] sm:text-[48px] lg:text-[60px] font-bold font-display tracking-[-0.02em] leading-[1.06] mb-16">
                         Your money and your idea
                         <br />
                         stay <span className="text-xub-teal">protected</span>
@@ -591,24 +598,24 @@ export default function LandingPage() {
                     <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-16">
                         {protectionPillars.map((item) => (
                             <div key={item.title} className="px-2">
-                                <h3 className="text-[19px] font-semibold text-white mb-4">
+                                <h3 className="text-[20px] font-semibold text-white mb-4">
                                     {item.title}
                                 </h3>
-                                <p className="text-[14.5px] text-white/75 font-light leading-[1.6] max-w-[260px] mx-auto">
+                                <p className="text-[15px] text-white/75 font-light leading-[1.55] max-w-[260px] mx-auto">
                                     {item.desc}
                                 </p>
                             </div>
                         ))}
                     </div>
 
-                    <p className="text-[16px] sm:text-[18px] text-white/90 font-normal">
-                        funds sit in escrow, members are verified, projects are expert-reviewed, and pitches stay private.
+                    <p className="text-[17px] sm:text-[20px] text-white/90 font-normal">
+                        Funds sit in escrow, members are verified, projects are expert-reviewed, and pitches stay private.
                     </p>
                 </div>
             </section>
 
             {/* PAGE 10: FINAL CTA & FOOTER */}
-            <section className="relative pt-24 pb-10 px-5 sm:px-8 lg:px-10 overflow-hidden">
+            <section className="relative pt-24 pb-10 px-5 sm:px-10 lg:px-[81px] overflow-x-clip">
                 {/* Decorative top-right translucent brand shapes */}
                 <img
                     src="/xub-logo.png"
@@ -618,12 +625,12 @@ export default function LandingPage() {
                 />
                 {/* Ambient bottom glow */}
                 <div
-                    className="absolute inset-x-0 bottom-0 h-[180px] pointer-events-none"
-                    style={{ background: 'radial-gradient(ellipse 45% 90% at 50% 100%, rgba(0, 159, 130, 0.16), transparent 72%)' }}
+                    className="absolute inset-x-0 bottom-0 h-[240px] pointer-events-none"
+                    style={{ background: 'radial-gradient(ellipse 46% 95% at 50% 100%, #004E47 0%, #002F2A 38%, #001814 66%, transparent 86%)' }}
                 />
 
-                <div className="relative max-w-[1260px] mx-auto">
-                    <h2 className="text-[38px] sm:text-[50px] lg:text-[58px] font-bold font-display leading-[1.08] tracking-[-0.025em] mb-10">
+                <div className="relative max-w-[1280px] mx-auto">
+                    <h2 className="text-[38px] sm:text-[50px] lg:text-[60px] font-bold font-display leading-[1.04] tracking-[-0.02em] mb-10">
                         Ready to move from
                         <br />
                         <span className="text-xub-teal">idea to outcome?</span>
@@ -633,16 +640,16 @@ export default function LandingPage() {
                         to="/choose-path"
                         className="xub-cta-banner flex flex-col sm:flex-row sm:items-center justify-between gap-6 px-8 sm:px-12 py-10 mb-24 group hover:border-xub-teal/50 transition-colors"
                     >
-                        <p className="text-[20px] sm:text-[24px] font-light text-white/95 max-w-[440px] leading-[1.4]">
+                        <p className="text-[20px] sm:text-[25px] font-light text-white/95 max-w-[440px] leading-[1.38]">
                             Choose your role and see your first step in under a minute.
                         </p>
-                        <span className="inline-flex items-center gap-4 text-[26px] sm:text-[32px] font-bold text-xub-teal flex-shrink-0 group-hover:translate-x-1 transition-transform">
+                        <span className="inline-flex items-center gap-4 text-[28px] sm:text-[35px] font-bold text-xub-teal flex-shrink-0 group-hover:translate-x-1 transition-transform">
                             <span>Get Started</span>
-                            <XubLogo size={38} showText={false} />
+                            <XubLogo size={42} showText={false} />
                         </span>
                     </Link>
 
-                    <footer className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-white/10 text-[14px] text-white/85">
+                    <footer className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-white/10 text-[15px] text-white/85">
                         <p>© 2026 XUB. Executive Operations Unbound.</p>
                         <div className="flex flex-wrap gap-8">
                             {['About', 'Privacy', 'Terms', 'Contact'].map((item) => (
@@ -673,16 +680,16 @@ export default function LandingPage() {
                         </p>
                         <div className="space-y-3 text-sm mb-6">
                             <div className="p-3.5 rounded-[10px] bg-white/[0.04] border border-white/10">
-                                <span className="text-xub-teal font-semibold">1. Ideator (`ideator@xub.com`):</span> Submits ideas with real-time AI Pre-Scoring, invites matched executors, and requests milestone funds with evidence.
+                                <span className="text-xub-teal font-semibold">1. Ideator (ideator@xub.com):</span> Submits ideas with real-time AI Pre-Scoring, invites matched executors, and requests milestone funds with evidence.
                             </div>
                             <div className="p-3.5 rounded-[10px] bg-white/[0.04] border border-white/10">
-                                <span className="text-xub-teal font-semibold">2. Expert (`expert@xub.com`):</span> Reviews AI pre-analysis &amp; market briefs, validates feasibility, and signs off before investor review.
+                                <span className="text-xub-teal font-semibold">2. Expert (expert@xub.com):</span> Reviews AI pre-analysis &amp; market briefs, validates feasibility, and signs off before investor review.
                             </div>
                             <div className="p-3.5 rounded-[10px] bg-white/[0.04] border border-white/10">
-                                <span className="text-xub-teal font-semibold">3. Investor (`investor@xub.com`):</span> Commits capital into 70/30 escrow, tracks portfolio progress, and approves milestone releases.
+                                <span className="text-xub-teal font-semibold">3. Investor (investor@xub.com):</span> Commits capital into 70/30 escrow, tracks portfolio progress, and approves milestone releases.
                             </div>
                             <div className="p-3.5 rounded-[10px] bg-white/[0.04] border border-white/10">
-                                <span className="text-xub-teal font-semibold">4. Executor (`executor@xub.com`):</span> Works on AI-guided tasks, journals decisions, builds a verified portfolio, and receives milestone payouts.
+                                <span className="text-xub-teal font-semibold">4. Executor (executor@xub.com):</span> Works on AI-guided tasks, documents decisions, builds a verified portfolio, and receives milestone payouts.
                             </div>
                         </div>
                         <div className="flex justify-end gap-3">

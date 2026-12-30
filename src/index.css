@@ -177,25 +177,25 @@
   }
 
   .xub-ask-pill {
-    background: linear-gradient(90deg, rgba(0, 0, 0, 0.95) 0%, rgba(6, 28, 28, 0.95) 55%, rgba(14, 42, 42, 0.92) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.58);
-    box-shadow: 0 0 40px rgba(0, 194, 168, 0.08);
+    background: linear-gradient(90deg, #000000 0%, #031114 38%, #0a252a 76%, #13373d 100%);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow: 0 0 42px rgba(0, 128, 112, 0.14);
   }
 
   .xub-demo-pill {
-    background: linear-gradient(90deg, rgba(0, 0, 0, 0.95) 0%, rgba(10, 32, 32, 0.95) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: linear-gradient(90deg, #000000 0%, #041618 55%, #0c2e32 100%);
+    border: 1px solid rgba(255, 255, 255, 0.62);
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
   .xub-demo-pill:hover {
-    border-color: rgba(0, 223, 183, 0.8);
-    box-shadow: 0 0 20px rgba(0, 223, 183, 0.22);
+    border-color: rgba(0, 223, 183, 0.85);
+    box-shadow: 0 0 22px rgba(0, 223, 183, 0.28);
   }
 
   .xub-detail-btn {
-    background: linear-gradient(180deg, rgba(6, 22, 22, 0.98) 0%, rgba(14, 44, 44, 0.92) 100%);
-    border: 1px solid rgba(0, 223, 183, 0.16);
+    background: linear-gradient(180deg, #041414 0%, #0b2d2b 100%);
+    border: 1px solid rgba(0, 223, 183, 0.24);
     border-radius: 10px;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }

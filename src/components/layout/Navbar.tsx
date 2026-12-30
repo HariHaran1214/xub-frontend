@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Bell, Menu, X, LogOut, Settings, ChevronDown, CheckCheck, ShieldCheck } from 'lucide-react';
+import { Bell, Menu, X, LogOut, Settings, ChevronDown, CheckCheck, ShieldCheck, Play } from 'lucide-react';
 import XubLogo from '../common/XubLogo';
 import api from '../../lib/api';
 import type { NotificationDto } from '../../types';
@@ -37,7 +37,22 @@ const roleLinks: Record<string, { label: string; path: string }[]> = {
     ],
 };
 
-export default function Navbar() {
+interface NavbarProps {
+    onDemoClick?: () => void;
+    onBlogClick?: () => void;
+    activeSection?: string;
+}
+
+const publicNavItems = [
+    { id: 'home', label: 'Home', href: '/#home' },
+    { id: 'how-it-works', label: 'How it works', href: '/#how-it-works' },
+    { id: 'our-ai', label: 'Our AI', href: '/#our-ai' },
+    { id: 'role', label: 'Role', href: '/#role' },
+    { id: 'pricing', label: 'Pricing', href: '/#pricing' },
+    { id: 'blog', label: 'Blog', href: '/#blog' },
+];
+
+export default function Navbar({ onDemoClick, onBlogClick, activeSection }: NavbarProps = {}) {
     const { isAuthenticated, user, logout } = useAuthStore();
     const navigate = useNavigate();
     const location = useLocation();
@@ -93,23 +108,63 @@ export default function Navbar() {
         navigate('/');
     };
 
+    const handleDemoTrigger = () => {
+        setMobileMenuOpen(false);
+        if (onDemoClick) {
+            onDemoClick();
+        } else {
+            navigate('/login');
+        }
+    };
+
+    const handlePublicNav = (e: React.MouseEvent, item: typeof publicNavItems[number]) => {
+        setMobileMenuOpen(false);
+        if (item.id === 'blog') {
+            if (onBlogClick) {
+                e.preventDefault();
+                onBlogClick();
+            }
+            return;
+        }
+        if (location.pathname === '/') {
+            e.preventDefault();
+            const el = document.getElementById(item.id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else if (item.id === 'home') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+    };
+
     const dashboardHome = user ? `/dashboard/${user.role.toLowerCase()}` : '/';
 
     return (
-        <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-xub-bg/85 border-b border-white/10">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex items-center justify-between h-16">
+        <nav className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-xl transition-colors ${!isAuthenticated ? 'bg-black/75 border-b border-white/[0.04]' : 'bg-xub-bg/90 border-b border-white/10'}`}>
+            <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
+                <div className="flex items-center justify-between h-20">
                     <Link to={isAuthenticated ? dashboardHome : '/'} className="flex items-center">
-                        <XubLogo size={34} />
+                        <XubLogo size={32} />
                     </Link>
 
-                    <div className="hidden md:flex items-center gap-2">
+                    <div className="hidden md:flex items-center gap-7 lg:gap-9">
                         {!isAuthenticated ? (
                             <>
-                                <a href="/#about" className="nav-link">About</a>
-                                <a href="/#how-it-works" className="nav-link">How It Works</a>
-                                <a href="/#our-ai" className="nav-link">Our AI</a>
-                                <a href="/#pricing" className="nav-link">Pricing</a>
+                                {publicNavItems.map((item) => {
+                                    const isActive = location.pathname === '/' && activeSection === item.id;
+                                    return (
+                                        <a
+                                            key={item.id}
+                                            href={item.href}
+                                            onClick={(e) => handlePublicNav(e, item)}
+                                            className={`text-[16px] font-normal transition-colors duration-200 ${
+                                                isActive ? 'text-xub-teal font-medium' : 'text-white/95 hover:text-xub-teal'
+                                            }`}
+                                        >
+                                            {item.label}
+                                        </a>
+                                    );
+                                })}
                             </>
                         ) : (
                             <div className="flex items-center gap-1">
@@ -128,10 +183,15 @@ export default function Navbar() {
 
                     <div className="hidden md:flex items-center gap-3">
                         {!isAuthenticated ? (
-                            <>
-                                <Link to="/login" className="btn-ghost">Sign In</Link>
-                                <Link to="/choose-path" className="btn-primary text-sm py-2.5 px-5">Get Started</Link>
-                            </>
+                            <button
+                                onClick={handleDemoTrigger}
+                                className="xub-demo-pill inline-flex items-center gap-2.5 pl-6 pr-2.5 py-2 rounded-full text-[15px] font-semibold text-white"
+                            >
+                                <span>Demo</span>
+                                <span className="w-7 h-7 rounded-full bg-white text-black flex items-center justify-center">
+                                    <Play size={12} fill="#00DFB7" className="text-xub-teal ml-0.5" />
+                                </span>
+                            </button>
                         ) : (
                             <>
                                 {/* Notifications Bell */}
@@ -274,11 +334,31 @@ export default function Navbar() {
                         <div className="px-4 py-4 space-y-2">
                             {!isAuthenticated ? (
                                 <>
-                                    <a href="/#about" onClick={() => setMobileMenuOpen(false)} className="block px-4 py-2.5 text-xub-text-muted hover:text-white">About</a>
-                                    <a href="/#how-it-works" onClick={() => setMobileMenuOpen(false)} className="block px-4 py-2.5 text-xub-text-muted hover:text-white">How It Works</a>
-                                    <a href="/#pricing" onClick={() => setMobileMenuOpen(false)} className="block px-4 py-2.5 text-xub-text-muted hover:text-white">Pricing</a>
-                                    <Link to="/login" className="block px-4 py-2.5 text-xub-text-muted hover:text-white" onClick={() => setMobileMenuOpen(false)}>Sign In</Link>
-                                    <Link to="/choose-path" className="block btn-primary text-center" onClick={() => setMobileMenuOpen(false)}>Get Started</Link>
+                                    {publicNavItems.map((item) => (
+                                        <a
+                                            key={item.id}
+                                            href={item.href}
+                                            onClick={(e) => handlePublicNav(e, item)}
+                                            className={`block px-4 py-2.5 text-[15px] transition-colors ${
+                                                location.pathname === '/' && activeSection === item.id
+                                                    ? 'text-xub-teal font-medium'
+                                                    : 'text-white/90 hover:text-xub-teal'
+                                            }`}
+                                        >
+                                            {item.label}
+                                        </a>
+                                    ))}
+                                    <div className="pt-2 px-4">
+                                        <button
+                                            onClick={handleDemoTrigger}
+                                            className="xub-demo-pill w-full inline-flex items-center justify-center gap-2.5 py-2.5 rounded-full text-[15px] font-semibold text-white"
+                                        >
+                                            <span>Demo</span>
+                                            <span className="w-6 h-6 rounded-full bg-white text-black flex items-center justify-center">
+                                                <Play size={11} fill="#00DFB7" className="text-xub-teal ml-0.5" />
+                                            </span>
+                                        </button>
+                                    </div>
                                 </>
                             ) : (
                                 <>

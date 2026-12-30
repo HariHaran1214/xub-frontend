@@ -1,57 +1,243 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Navbar from '../components/layout/Navbar';
 import XubLogo from '../components/common/XubLogo';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
-    ArrowRight, ArrowUpRight, Shield, Brain, Users, TrendingUp,
-    Zap, Lock, Play, X, Check, Bot, Layers
+    ArrowRight, Shield, Brain, Users, TrendingUp,
+    Lock, X, Check, Bot
 } from 'lucide-react';
 import api from '../lib/api';
+import { useAuthStore } from '../store/authStore';
 import type { PlatformStats } from '../types';
 
-const roles = [
-    { id: 'INVESTOR', title: 'Investor', desc: 'Fund expert-vetted opportunities with 70/30 milestone escrow protection.', icon: <TrendingUp size={22} /> },
-    { id: 'IDEATOR', title: 'Ideator', desc: 'Pitch without equity dilution, access 30% upfront build capital, and assemble talent.', icon: <Zap size={22} /> },
-    { id: 'EXPERT', title: 'OSR / Expert', desc: 'Validate high-impact innovations, guide execution blueprints, and earn per review.', icon: <Shield size={22} /> },
-    { id: 'EXECUTOR', title: 'Executors', desc: 'Escape the experience paradox: build real funded projects with AI task guidance.', icon: <Users size={22} /> },
+type RoleKey = 'INVESTOR' | 'IDEATOR' | 'EXECUTOR' | 'EXPERT';
+
+const trustFeatures = [
+    {
+        title: 'AI Pre-Scoring',
+        desc: 'Every project evaluated by AI for viability before human review',
+        icon: <Brain size={22} className="text-xub-teal flex-shrink-0" />,
+    },
+    {
+        title: 'Expert Validation',
+        desc: 'Domain experts verify feasibility and market fit',
+        icon: <Shield size={22} className="text-xub-teal flex-shrink-0" />,
+    },
+    {
+        title: '70/30 Escrow',
+        desc: '70% funds locked in escrow, released on each milestone',
+        icon: <Lock size={22} className="text-xub-teal flex-shrink-0" />,
+    },
+    {
+        title: 'AI Team Matching',
+        desc: 'Smart executor matching based on skills and project needs',
+        icon: <Users size={22} className="text-xub-teal flex-shrink-0" />,
+    },
+    {
+        title: 'R&D AI Assistant',
+        desc: 'Research and development chat powered by Claude AI',
+        icon: <Bot size={22} className="text-xub-teal flex-shrink-0" />,
+    },
+    {
+        title: 'Real-time Tracking',
+        desc: 'Live milestone tracking with percentage-based progress',
+        icon: <TrendingUp size={22} className="text-xub-teal flex-shrink-0" />,
+    },
 ];
 
-const aiModules = [
-    { title: 'Project Validation Agent', desc: 'Scores market viability, feasibility, competitors, and risk flags before expert assignment.' },
-    { title: 'Talent Matching Agent', desc: 'Matches verified executor skill vectors against project module requirements.' },
-    { title: 'Execution Modulariser', desc: 'Breaks approved milestones into step-by-step Kanban tasks with estimated hours.' },
-    { title: 'Milestone Completion Verifier', desc: 'Analyzes completion notes, demos, and artifacts for a 0–100% confidence score.' },
-    { title: 'Market Intelligence Agent', desc: 'Synthesizes sector CAGR, top competitors, and macro tailwinds in real time.' },
-    { title: 'Risk Prediction Engine', desc: 'Continuously scores active projects Low / Medium / High with plain-English explanations.' },
+const aiEnginesRow1 = [
+    'Project Validation Agent',
+    'Talent Matching Agent',
+    'Execution Modulariser',
 ];
 
-const differentiators = [
-    { feature: 'Expert Validation', xub: 'Domain specialists + AI scoring', crowd: 'Community voting only', freelance: 'None', vc: 'Slow manual DD' },
-    { feature: 'Capital Protection', xub: '70% escrow hold + milestone release', crowd: 'Full upfront transfer', freelance: 'Partial escrow', vc: 'Full commitment' },
-    { feature: 'Execution Support', xub: 'AI modularization + matched teams', crowd: 'No support', freelance: 'Manual hiring', vc: 'No involvement' },
-    { feature: 'Talent Access', xub: 'Vetted skill-matched executors', crowd: 'N/A', freelance: 'Unverified gigs', vc: 'Portfolio hiring' },
-    { feature: 'Monetization', xub: 'Success-aligned (subs / fees / ROI)', crowd: '5–12% upfront fee', freelance: '10–20% cut', vc: 'Carry interest' },
+const aiEnginesRow2 = [
+    'Risk Prediction Engine',
+    'Market Intelligence Agent',
+    'Milestone Completion Verifier',
 ];
 
-const testimonials = [
-    { name: 'Arjun Mehta', role: 'Investor', quote: '70/30 escrow plus AI completion verification cut my due diligence time by 80% while keeping capital accountable.' },
-    { name: 'Priya Sharma', role: 'Ideator', quote: 'We went from concept to a 3-person matched execution team and ₹5L milestone funding without surrendering early equity.' },
-    { name: 'Rohan Kumar', role: 'Executor', quote: 'Instead of unpaid internships, I delivered real production modules with AI guidance and built a verified portfolio.' },
-    { name: 'Dr. Sunita Patel', role: 'Expert Validator', quote: 'AI pre-analysis briefs let me focus purely on deep domain feasibility and actionable architecture reviews.' },
+const roleCards: {
+    id: RoleKey;
+    label: string;
+    headlineBefore: string;
+    highlight: string;
+    headlineAfter: string;
+    desc: string;
+}[] = [
+    {
+        id: 'INVESTOR',
+        label: 'Investor',
+        headlineBefore: 'Looking to ',
+        highlight: 'invest',
+        headlineAfter: ' the right business?',
+        desc: 'Fund innovation with AI-backed insights and end to end secure transaction system',
+    },
+    {
+        id: 'IDEATOR',
+        label: 'Ideator',
+        headlineBefore: 'Don’t know where to build your ',
+        highlight: 'idea',
+        headlineAfter: '?',
+        desc: 'Transform ideas into funded, staffed project without giving up equity',
+    },
+    {
+        id: 'EXECUTOR',
+        label: 'Executor',
+        headlineBefore: 'Get your first project to ',
+        highlight: 'work',
+        headlineAfter: ' with.',
+        desc: 'Build projects with AI-guided tasks and get upgraded with portfolio and certificate',
+    },
+    {
+        id: 'EXPERT',
+        label: 'Expert',
+        headlineBefore: 'Earn by evaluating projects with your ',
+        highlight: 'Expertise',
+        headlineAfter: '.',
+        desc: 'Review and validate projects in your field, earn per review and build a verified reputation',
+    },
 ];
+
+const pricingTabs: Record<RoleKey, {
+    label: string;
+    summary: string;
+    quote: React.ReactNode;
+    detailsHeadline: string;
+    detailsPrice: string;
+    detailsSub: string;
+    bullets: string[];
+}> = {
+    INVESTOR: {
+        label: 'Investor',
+        summary: 'Gets vetted projects with the standard plan they prefer.',
+        quote: (
+            <>
+                <span className="text-white">“Plans run from </span>
+                <span className="text-white/45">monthly</span>
+                <span className="text-white"> to yearly. Your investment sits in escrow and is </span>
+                <span className="text-white/45">released in steps as you approve</span>
+                <span className="text-white"> each milestone.”</span>
+            </>
+        ),
+        detailsHeadline: 'Investor Subscription Plans',
+        detailsPrice: '₹\u2009999 / month',
+        detailsSub: 'Quarterly ₹\u20092,499 · Half-Yearly ₹\u20094,499 · Yearly ₹\u20097,999',
+        bullets: [
+            'Curated, expert-validated project deal flow',
+            '70/30 milestone escrow capital protection',
+            'AI Risk Prediction & Market Intelligence insights',
+            'Full audit trail and approval control on every tranche',
+        ],
+    },
+    IDEATOR: {
+        label: 'Ideator',
+        summary: 'Gets platform support throughout deployment and pays from the 3rd to the 6th month of the profit period.',
+        quote: (
+            <>
+                <span className="text-white">“No listing fee. </span>
+                <span className="text-white/45">Nothing is owed </span>
+                <span className="text-white">until </span>
+                <span className="text-white/45">the project earns profit, and the terms are agreed before </span>
+                <span className="text-white">funding starts.”</span>
+            </>
+        ),
+        detailsHeadline: 'Ideator Zero-Equity Model',
+        detailsPrice: '₹\u20090 Upfront',
+        detailsSub: 'Profit-period fee applies from month 3 to month 6 post-deployment',
+        bullets: [
+            'Zero early equity dilution or listing fee',
+            '30% upfront prototype capital upon funding',
+            'AI R&D Assistant & matched execution squad',
+            'NDA-protected pitches with verified member access',
+        ],
+    },
+    EXECUTOR: {
+        label: 'Executor',
+        summary: 'Gets platform support through project completion, journals workflows and decisions, and earns a score with certification.',
+        quote: (
+            <>
+                <span className="text-white">“Free to join. </span>
+                <span className="text-white/45">Completed projects </span>
+                <span className="text-white">add to your portfolio </span>
+                <span className="text-white/45">and certificate. </span>
+                <span className="text-white">A platform fee applies </span>
+                <span className="text-white/45">to earnings above prototype terms.”</span>
+            </>
+        ),
+        detailsHeadline: 'Executor Growth Economics',
+        detailsPrice: 'Free to Join',
+        detailsSub: '0% fee under ₹\u200917,000 · 5% platform fee above ₹\u200917,000',
+        bullets: [
+            'AI skill-matched real funded projects',
+            'Inline AI task guidance & workflow journals',
+            'Verified portfolio score and XUB certificates',
+            'Direct milestone payouts upon verification',
+        ],
+    },
+    EXPERT: {
+        label: 'Expert',
+        summary: 'Gets leverage to evaluate projects and builds customized AI frameworks.',
+        quote: (
+            <>
+                <span className="text-white">“Paid per review. </span>
+                <span className="text-white/45">You start from an </span>
+                <span className="text-white">AI pre-analysis, </span>
+                <span className="text-white/45">and you can </span>
+                <span className="text-white">shape the AI </span>
+                <span className="text-white/45">frameworks used for your sector.”</span>
+            </>
+        ),
+        detailsHeadline: 'Domain Expert Reviewer Model',
+        detailsPrice: 'Paid per Review',
+        detailsSub: 'Earn per verified project review + sector reputation score',
+        bullets: [
+            'AI pre-analysis brief generated before every review',
+            'Structured feasibility and market-fit rubrics',
+            'Shape custom AI evaluation frameworks for your domain',
+            'Build verified credibility across funded launches',
+        ],
+    },
+};
+
+const protectionPillars = [
+    {
+        title: 'Escrow on every project',
+        desc: 'Funds are held by a licensed payment partner. Nothing is released without investor approval.',
+    },
+    {
+        title: 'Verified people only',
+        desc: 'Investors and ideators complete identity checks before they can move money or post projects.',
+    },
+    {
+        title: 'Experts review first',
+        desc: 'No project reaches investors until a domain expert has signed off on it.',
+    },
+    {
+        title: 'Ideas stay private',
+        desc: 'Pitches are shared under NDA, and every fund movement leaves an audit trail.',
+    },
+];
+
+const sectionIds = ['home', 'how-it-works', 'our-ai', 'role', 'pricing'];
 
 export default function LandingPage() {
+    const navigate = useNavigate();
+    const { isAuthenticated } = useAuthStore();
     const [stats, setStats] = useState<PlatformStats>({
         projectsFunded: 1,
-        investorsActive: 7,
+        investorsActive: 2,
         executorsHired: 1,
-        ideasValidated: 3,
+        ideasValidated: 1,
         totalCapitalDeployed: 8500000,
     });
-    const [activeTestimonial, setActiveTestimonial] = useState(0);
+    const [activeSection, setActiveSection] = useState('home');
+    const [activePricingRole, setActivePricingRole] = useState<RoleKey>('INVESTOR');
+    const [askPrompt, setAskPrompt] = useState('');
     const [showDemo, setShowDemo] = useState(false);
-    const [legalModal, setLegalModal] = useState<string | null>(null);
+    const [pricingModalRole, setPricingModalRole] = useState<RoleKey | null>(null);
+    const [infoModal, setInfoModal] = useState<string | null>(null);
 
     useEffect(() => {
         api.get('/stats')
@@ -62,322 +248,441 @@ export default function LandingPage() {
     }, []);
 
     useEffect(() => {
-        const timer = setInterval(() => {
-            setActiveTestimonial((prev) => (prev + 1) % testimonials.length);
-        }, 5000);
-        return () => clearInterval(timer);
+        const onScroll = () => {
+            const scrollMid = window.scrollY + 260;
+            let current = 'home';
+            for (const id of sectionIds) {
+                const el = document.getElementById(id);
+                if (el && el.offsetTop <= scrollMid) {
+                    current = id;
+                }
+            }
+            setActiveSection(current);
+        };
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
     }, []);
 
-    return (
-        <div className="min-h-screen bg-xub-bg text-white overflow-x-hidden">
-            <Navbar />
+    const handleAskUnbound = (e: React.FormEvent) => {
+        e.preventDefault();
+        const q = askPrompt.trim();
+        if (isAuthenticated) {
+            navigate(q ? `/dashboard/ai-chat?q=${encodeURIComponent(q)}` : '/dashboard/ai-chat');
+        } else {
+            navigate(q ? `/register?role=IDEATOR&next=${encodeURIComponent('/dashboard/ai-chat?q=' + q)}` : '/choose-path');
+        }
+    };
 
-            {/* Hero Section (Slide 1 + Screen 01) */}
-            <section className="relative pt-28 pb-20 px-4 border-b border-white/10">
-                <div className="absolute inset-0 bg-hero-teal pointer-events-none" />
-                <div className="relative max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
+    const currentPricing = pricingTabs[activePricingRole];
+    const modalPricing = pricingModalRole ? pricingTabs[pricingModalRole] : null;
+
+    return (
+        <div className="min-h-screen bg-black text-white overflow-x-hidden font-sans">
+            <Navbar
+                activeSection={activeSection}
+                onDemoClick={() => setShowDemo(true)}
+                onBlogClick={() => setInfoModal('Blog')}
+            />
+
+            {/* PAGE 1: HERO & STATS BAR */}
+            <section id="home" className="relative pt-32 sm:pt-36 pb-10 px-5 sm:px-8 lg:px-10 min-h-screen flex flex-col justify-between">
+                {/* Ambient emerald top glow behind navbar */}
+                <div
+                    className="absolute inset-x-0 top-0 h-[340px] pointer-events-none"
+                    style={{ background: 'radial-gradient(ellipse 60% 70% at 50% 0%, rgba(0, 159, 130, 0.20), transparent 72%)' }}
+                />
+                {/* Ambient emerald bottom glow behind stats row */}
+                <div
+                    className="absolute inset-x-0 bottom-0 h-[180px] pointer-events-none"
+                    style={{ background: 'radial-gradient(ellipse 55% 85% at 50% 100%, rgba(0, 159, 130, 0.16), transparent 72%)' }}
+                />
+
+                <div className="relative max-w-[1280px] w-full mx-auto my-auto grid lg:grid-cols-12 gap-12 lg:gap-8 items-center py-8">
                     <motion.div
-                        initial={{ opacity: 0, y: 24 }}
+                        initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
-                        className="lg:col-span-7"
+                        className="lg:col-span-6"
                     >
-                        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-xub-teal-dim border border-xub-teal/30 text-xub-teal text-xs font-semibold tracking-wide mb-6">
-                            Professional Hub for High Impact Projects
-                        </span>
-                        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold font-display leading-[1.05] tracking-tight mb-6">
-                            EXECUTION
+                        <h1 className="text-[44px] sm:text-[58px] lg:text-[68px] font-bold font-display leading-[1.06] tracking-[-0.025em] mb-7">
+                            Where ideas
                             <br />
-                            <span className="text-xub-teal">UnBound.</span>
+                            become
+                            <br />
+                            <span className="text-xub-teal">outcomes</span>.
                         </h1>
-                        <p className="text-lg text-xub-text-muted max-w-xl mb-8 leading-relaxed">
-                            Where Capital Meets Ideas, Powered by Unbound Execution. Connecting Investors, Ideators,
-                            Executors, and Expert Validators in a milestone-protected ecosystem.
+                        <p className="text-[16px] sm:text-[18px] text-white/85 font-light max-w-[500px] leading-[1.6] mb-10">
+                            XUB brings investors, ideators and executors onto one platform. Funds sit in escrow and move only when an expert-verified milestone is complete.
                         </p>
-                        <div className="flex flex-wrap items-center gap-4">
-                            <Link to="/choose-path" className="btn-primary inline-flex items-center gap-2 text-base px-7 py-3.5">
-                                Get Started <ArrowRight size={18} />
-                            </Link>
+
+                        <form
+                            onSubmit={handleAskUnbound}
+                            className="xub-ask-pill rounded-full flex items-center gap-3 pl-5 pr-3 py-2.5 max-w-[500px] mb-5"
+                        >
+                            <XubLogo size={26} showText={false} />
+                            <input
+                                type="text"
+                                value={askPrompt}
+                                onChange={(e) => setAskPrompt(e.target.value)}
+                                placeholder="Ask Unbound AI"
+                                aria-label="Ask Unbound AI"
+                                className="flex-1 bg-transparent text-[15px] text-white placeholder:text-white/60 placeholder:italic focus:outline-none min-w-0"
+                            />
                             <button
-                                onClick={() => setShowDemo(true)}
-                                className="btn-outline inline-flex items-center gap-2 text-base px-7 py-3.5"
+                                type="submit"
+                                aria-label="Open Unbound AI"
+                                className="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center flex-shrink-0 hover:bg-xub-teal transition-colors"
                             >
-                                <Play size={16} /> Watch Demo
+                                <ArrowRight size={16} strokeWidth={2.5} />
                             </button>
-                        </div>
+                        </form>
+
+                        <p className="text-[13px] text-white/75 font-light pl-1">
+                            Free to join. Identity-verified members only.
+                        </p>
                     </motion.div>
 
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.96 }}
+                        initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.6, delay: 0.1 }}
-                        className="lg:col-span-5 flex flex-col items-center justify-center"
+                        transition={{ duration: 0.7, delay: 0.1 }}
+                        className="lg:col-span-6 flex items-center justify-center lg:justify-end"
                     >
-                        <div className="glass-card p-10 flex flex-col items-center text-center w-full max-w-sm">
-                            <XubLogo size={140} showText={false} />
-                            <p className="mt-5 text-lg font-display font-semibold tracking-widest text-white">XUB</p>
-                            <p className="text-xs text-xub-text-muted mt-1">Innovations with Our Support</p>
+                        <div className="relative flex items-center justify-center">
+                            <div
+                                className="absolute w-[380px] h-[380px] sm:w-[460px] sm:h-[460px] rounded-full pointer-events-none"
+                                style={{ background: 'radial-gradient(circle, rgba(0, 159, 130, 0.14) 0%, transparent 68%)' }}
+                            />
+                            <img
+                                src="/xub-logo.png"
+                                alt="XUB Brand Mark"
+                                className="relative w-[300px] sm:w-[390px] lg:w-[450px] h-auto object-contain select-none"
+                                draggable={false}
+                            />
                         </div>
                     </motion.div>
                 </div>
-            </section>
 
-            {/* Live Platform Statistics Counter */}
-            <section className="py-12 px-4 border-b border-white/10 bg-xub-surface/40">
-                <div className="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-4">
-                    {[
-                        { label: 'Projects Funded', value: stats.projectsFunded },
-                        { label: 'Investors Active', value: stats.investorsActive },
-                        { label: 'Executors Hired', value: stats.executorsHired },
-                        { label: 'Ideas Validated', value: stats.ideasValidated },
-                    ].map((item) => (
-                        <div key={item.label} className="stat-card text-center">
-                            <p className="text-3xl sm:text-4xl font-bold font-display text-xub-teal">{item.value}+</p>
-                            <p className="text-xs sm:text-sm text-xub-text-muted mt-1">{item.label}</p>
+                {/* Live Stats Row */}
+                <div className="relative max-w-[1160px] w-full mx-auto pt-8 pb-4">
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-y-5 md:divide-x divide-white/60 text-center">
+                        <div className="px-4 py-1 text-[16px] sm:text-[18px] text-white font-normal">
+                            {stats.projectsFunded}+ Projects Funded
                         </div>
-                    ))}
-                </div>
-            </section>
-
-            {/* About Section & Core Differentiators */}
-            <section id="about" className="py-20 px-4 border-b border-white/10">
-                <div className="max-w-6xl mx-auto">
-                    <div className="max-w-3xl mb-12">
-                        <p className="text-xs font-semibold uppercase tracking-widest text-xub-teal mb-2">About XUB</p>
-                        <h2 className="text-3xl sm:text-4xl font-bold font-display mb-4">
-                            Solving the Triangular Innovation Gap
-                        </h2>
-                        <p className="text-xub-text-muted leading-relaxed">
-                            Innovation stalls when capital, ideas, and execution operate in isolation. XUB unifies
-                            all three forces with expert validation, 70/30 escrow protection, and AI-guided modular execution.
-                        </p>
-                    </div>
-
-                    <div className="glass-card overflow-x-auto">
-                        <table className="w-full text-left border-collapse text-sm">
-                            <thead>
-                                <tr className="border-b border-white/10 text-xub-text-muted">
-                                    <th className="py-3.5 px-5 font-medium">Capability</th>
-                                    <th className="py-3.5 px-5 font-semibold text-xub-teal">XUB</th>
-                                    <th className="py-3.5 px-5 font-medium">Crowdfunding</th>
-                                    <th className="py-3.5 px-5 font-medium">Freelance Markets</th>
-                                    <th className="py-3.5 px-5 font-medium">Traditional VC</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {differentiators.map((row) => (
-                                    <tr key={row.feature} className="border-b border-white/5 last:border-0">
-                                        <td className="py-3.5 px-5 font-medium text-white">{row.feature}</td>
-                                        <td className="py-3.5 px-5 text-xub-teal font-medium">{row.xub}</td>
-                                        <td className="py-3.5 px-5 text-xub-text-muted">{row.crowd}</td>
-                                        <td className="py-3.5 px-5 text-xub-text-muted">{row.freelance}</td>
-                                        <td className="py-3.5 px-5 text-xub-text-muted">{row.vc}</td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
+                        <div className="px-4 py-1 text-[16px] sm:text-[18px] text-white font-normal">
+                            {stats.investorsActive}+ Investors Active
+                        </div>
+                        <div className="px-4 py-1 text-[16px] sm:text-[18px] text-white font-normal">
+                            {stats.executorsHired}+ Executors Valuated
+                        </div>
+                        <div className="px-4 py-1 text-[16px] sm:text-[18px] text-white font-normal">
+                            {stats.ideasValidated}+ Ideas Validated
+                        </div>
                     </div>
                 </div>
             </section>
 
-            {/* How It Works & Role Explore Cards (Screen 01) */}
-            <section id="how-it-works" className="py-20 px-4 border-b border-white/10">
-                <div className="max-w-6xl mx-auto">
-                    <div className="text-center mb-14">
-                        <p className="text-xs font-semibold uppercase tracking-widest text-xub-teal mb-2">How It Works</p>
-                        <h2 className="text-3xl sm:text-4xl font-bold font-display">Three Steps From Idea to Impact</h2>
-                    </div>
+            {/* PAGE 2: HOW IT WORKS */}
+            <section id="how-it-works" className="relative py-28 px-5 sm:px-8 lg:px-10">
+                <div className="max-w-[1180px] mx-auto">
+                    <h2 className="text-center text-[36px] sm:text-[48px] lg:text-[54px] font-bold font-display tracking-[-0.02em] mb-16">
+                        Powered by <span className="text-xub-teal">Trust</span> &amp; <span className="text-xub-teal">Intelligence</span>
+                    </h2>
 
-                    <div className="grid md:grid-cols-3 gap-6 mb-14">
-                        {[
-                            { step: '01', title: 'Submit or Subscribe', desc: 'Ideators pitch with real-time AI scoring. Investors subscribe for curated deal flow.', icon: <Layers size={20} className="text-xub-teal" /> },
-                            { step: '02', title: 'Expert Validation + AI Matching', desc: 'Domain experts vet feasibility while AI matches skilled executors to modules.', icon: <Brain size={20} className="text-xub-teal" /> },
-                            { step: '03', title: '70/30 Escrow Execution', desc: '30% unlocks build start; 70% releases milestone-by-milestone upon investor approval.', icon: <Lock size={20} className="text-xub-teal" /> },
-                        ].map((item) => (
-                            <div key={item.step} className="glass-card p-6">
-                                <div className="flex items-center justify-between mb-4">
-                                    <span className="text-xs font-bold text-xub-teal tracking-widest">STEP {item.step}</span>
-                                    {item.icon}
-                                </div>
-                                <h3 className="text-lg font-semibold mb-2">{item.title}</h3>
-                                <p className="text-sm text-xub-text-muted leading-relaxed">{item.desc}</p>
-                            </div>
-                        ))}
-                    </div>
-
-                    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                        {roles.map((r) => (
-                            <Link
-                                key={r.id}
-                                to={`/register?role=${r.id}`}
-                                className="glass-card-hover p-6 flex flex-col justify-between group"
+                    <div className="grid md:grid-cols-3 gap-6 mb-16">
+                        {trustFeatures.map((feat) => (
+                            <div
+                                key={feat.title}
+                                className="xub-pdf-card px-7 py-10 text-center flex flex-col items-center justify-center min-h-[178px] hover:border-xub-teal/30 transition-colors"
                             >
-                                <div>
-                                    <div className="w-11 h-11 rounded-[10px] bg-xub-teal-dim text-xub-teal flex items-center justify-center mb-4">
-                                        {r.icon}
-                                    </div>
-                                    <h3 className="text-lg font-bold font-display mb-2">{r.title}</h3>
-                                    <p className="text-sm text-xub-text-muted mb-6">{r.desc}</p>
+                                <div className="inline-flex items-center gap-2.5 mb-4">
+                                    {feat.icon}
+                                    <h3 className="text-[19px] font-semibold text-white">{feat.title}</h3>
                                 </div>
-                                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-xub-teal">
-                                    Explore <ArrowUpRight size={15} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                                </span>
-                            </Link>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* Our AI Section (Screen 01 + Blueprint Section 02) */}
-            <section id="our-ai" className="py-20 px-4 border-b border-white/10 bg-xub-surface/30">
-                <div className="max-w-6xl mx-auto">
-                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-                        <div>
-                            <p className="text-xs font-semibold uppercase tracking-widest text-xub-teal mb-2">Our AI</p>
-                            <h2 className="text-3xl sm:text-4xl font-bold font-display">Six Specialized AI Engines</h2>
-                        </div>
-                        <Link to="/choose-path" className="btn-outline text-sm py-2.5 px-5 inline-flex items-center gap-2 self-start">
-                            <Bot size={16} /> Try Ask Our AI
-                        </Link>
-                    </div>
-
-                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                        {aiModules.map((mod) => (
-                            <div key={mod.title} className="glass-card p-6">
-                                <h3 className="text-base font-semibold text-white mb-2">{mod.title}</h3>
-                                <p className="text-sm text-xub-text-muted leading-relaxed">{mod.desc}</p>
+                                <p className="text-[14px] text-white/75 font-light leading-[1.55] max-w-[270px]">
+                                    {feat.desc}
+                                </p>
                             </div>
                         ))}
                     </div>
+
+                    <p className="text-center text-[15px] sm:text-[18px] text-white/90 font-normal">
+                        Every feature designed to maximize transparency, accountability, and intelligent execution.
+                    </p>
                 </div>
             </section>
 
-            {/* Pricing Section (Screen 01 + XUB Project.pdf) */}
-            <section id="pricing" className="py-20 px-4 border-b border-white/10">
-                <div className="max-w-6xl mx-auto">
-                    <div className="text-center mb-12">
-                        <p className="text-xs font-semibold uppercase tracking-widest text-xub-teal mb-2">Pricing</p>
-                        <h2 className="text-3xl sm:text-4xl font-bold font-display mb-3">Win-Win Ecosystem Economics</h2>
-                        <p className="text-xub-text-muted max-w-xl mx-auto text-sm">
-                            Flexible plans aligned to each role — investors subscribe for curated deal flow, ideators retain equity, and executors earn before paying fees.
-                        </p>
+            {/* PAGE 3: OUR AI */}
+            <section id="our-ai" className="relative py-32 px-5 sm:px-8 lg:px-10 overflow-hidden">
+                <div
+                    className="absolute inset-x-0 bottom-0 h-[260px] pointer-events-none"
+                    style={{ background: 'radial-gradient(ellipse 48% 80% at 50% 100%, rgba(0, 159, 130, 0.20), transparent 72%)' }}
+                />
+                <div className="relative max-w-[1100px] mx-auto text-center">
+                    <h2 className="text-[36px] sm:text-[48px] lg:text-[54px] font-bold font-display tracking-[-0.02em] mb-14">
+                        Six Specialized <span className="text-xub-teal">AI Engines</span>
+                    </h2>
+
+                    <div className="flex flex-wrap justify-center gap-4 mb-4">
+                        {aiEnginesRow1.map((name) => (
+                            <span
+                                key={name}
+                                className="px-7 py-3.5 rounded-full border border-white/55 text-[15px] sm:text-[16px] text-white/95 font-normal bg-black/50"
+                            >
+                                {name}
+                            </span>
+                        ))}
+                    </div>
+                    <div className="flex flex-wrap justify-center gap-4 mb-16">
+                        {aiEnginesRow2.map((name) => (
+                            <span
+                                key={name}
+                                className="px-7 py-3.5 rounded-full border border-white/55 text-[15px] sm:text-[16px] text-white/95 font-normal bg-black/50"
+                            >
+                                {name}
+                            </span>
+                        ))}
                     </div>
 
-                    <div className="grid md:grid-cols-3 gap-6">
-                        <div className="glass-card p-7 flex flex-col justify-between">
-                            <div>
-                                <span className="badge-teal">Investors</span>
-                                <h3 className="text-2xl font-bold font-display mt-3 mb-1"><span className="inr-value"><span className="inr-symbol">₹</span>999</span><span className="text-sm font-normal text-xub-text-muted"> / month</span></h3>
-                                <p className="text-xs text-xub-text-muted mb-5">Quarterly ₹{'\u2009'}2,499 · Half-Yearly ₹{'\u2009'}4,499 · Yearly ₹{'\u2009'}7,999</p>
-                                <ul className="space-y-2.5 text-sm text-xub-text-muted mb-6">
-                                    <li className="flex items-center gap-2"><Check size={15} className="text-xub-teal" /> Expert-validated deal flow</li>
-                                    <li className="flex items-center gap-2"><Check size={15} className="text-xub-teal" /> 70/30 milestone escrow control</li>
-                                    <li className="flex items-center gap-2"><Check size={15} className="text-xub-teal" /> AI Risk & Market Intelligence</li>
-                                </ul>
-                            </div>
-                            <Link to="/register?role=INVESTOR" className="btn-primary text-center text-sm">Join as Investor</Link>
-                        </div>
-
-                        <div className="glass-card p-7 flex flex-col justify-between border-xub-teal/40">
-                            <div>
-                                <span className="badge-teal">Ideators</span>
-                                <h3 className="text-2xl font-bold font-display mt-3 mb-1"><span className="inr-value"><span className="inr-symbol">₹</span>0</span> Upfront</h3>
-                                <p className="text-xs text-xub-text-muted mb-5">30% share of first realized profit post-deployment</p>
-                                <ul className="space-y-2.5 text-sm text-xub-text-muted mb-6">
-                                    <li className="flex items-center gap-2"><Check size={15} className="text-xub-teal" /> Zero equity dilution</li>
-                                    <li className="flex items-center gap-2"><Check size={15} className="text-xub-teal" /> 30% upfront prototype capital</li>
-                                    <li className="flex items-center gap-2"><Check size={15} className="text-xub-teal" /> AI R&D Chat + Executor matching</li>
-                                </ul>
-                            </div>
-                            <Link to="/register?role=IDEATOR" className="btn-primary text-center text-sm">Join as Ideator</Link>
-                        </div>
-
-                        <div className="glass-card p-7 flex flex-col justify-between">
-                            <div>
-                                <span className="badge-teal">Executors & Experts</span>
-                                <h3 className="text-2xl font-bold font-display mt-3 mb-1">Earn First</h3>
-                                <p className="text-xs text-xub-text-muted mb-5">0% fee under ₹{'\u2009'}17,000 · 5% platform fee above ₹{'\u2009'}17,000</p>
-                                <ul className="space-y-2.5 text-sm text-xub-text-muted mb-6">
-                                    <li className="flex items-center gap-2"><Check size={15} className="text-xub-teal" /> Real funded projects & certificates</li>
-                                    <li className="flex items-center gap-2"><Check size={15} className="text-xub-teal" /> AI-guided Kanban tasks</li>
-                                    <li className="flex items-center gap-2"><Check size={15} className="text-xub-teal" /> Direct milestone & review payouts</li>
-                                </ul>
-                            </div>
-                            <Link to="/register?role=EXECUTOR" className="btn-outline text-center text-sm">Join as Executor</Link>
-                        </div>
-                    </div>
+                    <p className="text-[16px] sm:text-[18px] text-white/85 font-light max-w-[780px] mx-auto leading-[1.6]">
+                        Our AI engines streamline innovation from idea validation to execution through market intelligence, risk assessment, talent matching, and milestone verification.
+                    </p>
                 </div>
             </section>
 
-            {/* Testimonials Carousel */}
-            <section className="py-16 px-4 border-b border-white/10">
-                <div className="max-w-4xl mx-auto">
-                    <div className="glass-card p-8 sm:p-10 text-center">
-                        <p className="text-xs font-semibold uppercase tracking-widest text-xub-teal mb-4">Community Voices</p>
-                        <p className="text-lg sm:text-xl text-white font-medium leading-relaxed mb-6">
-                            "{testimonials[activeTestimonial].quote}"
-                        </p>
-                        <p className="text-sm font-semibold text-white">{testimonials[activeTestimonial].name}</p>
-                        <p className="text-xs text-xub-teal mb-5">{testimonials[activeTestimonial].role}</p>
-                        <div className="flex items-center justify-center gap-2">
-                            {testimonials.map((_, idx) => (
+            {/* PAGE 4: ROLE — CHOOSE YOUR PATH */}
+            <section id="role" className="relative py-28 px-5 sm:px-8 lg:px-10 overflow-hidden">
+                <div
+                    className="absolute inset-x-0 bottom-0 h-[220px] pointer-events-none"
+                    style={{ background: 'radial-gradient(ellipse 45% 85% at 50% 100%, rgba(0, 159, 130, 0.16), transparent 72%)' }}
+                />
+                <div className="relative max-w-[1260px] mx-auto">
+                    <h2 className="text-[36px] sm:text-[48px] lg:text-[54px] font-bold font-display tracking-[-0.02em] mb-14">
+                        Choose your <span className="text-xub-teal">Path.</span>
+                    </h2>
+
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
+                        {roleCards.map((role) => (
+                            <div key={role.id} className="xub-role-card p-3.5 flex flex-col justify-between">
+                                <div>
+                                    <div className="xub-role-card-inner p-6 min-h-[164px] flex items-center mb-6">
+                                        <h3 className="text-[24px] sm:text-[26px] font-semibold leading-[1.2] text-white">
+                                            {role.headlineBefore}
+                                            <span className="text-xub-teal">{role.highlight}</span>
+                                            {role.headlineAfter}
+                                        </h3>
+                                    </div>
+                                    <p className="px-2 text-[13.5px] text-white/65 font-light leading-[1.55] min-h-[76px]">
+                                        {role.desc}
+                                    </p>
+                                </div>
+
+                                <div className="px-2 pt-5 pb-3 mt-4 border-t border-white/75">
+                                    <Link
+                                        to={`/register?role=${role.id}`}
+                                        className="block text-[15px] font-semibold text-white hover:text-xub-teal transition-colors"
+                                    >
+                                        Get Started as <span className="text-xub-teal">{role.label}</span>
+                                    </Link>
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowDemo(true)}
+                                        className="mt-1 text-[13px] text-white/70 hover:text-white transition-colors"
+                                    >
+                                        or get a quick demo
+                                    </button>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+                    <p className="text-center text-[16px] sm:text-[18px] text-white/90 font-normal">
+                        Get your pricing by choosing the path of the role you are into.
+                    </p>
+                </div>
+            </section>
+
+            {/* PAGES 5–8: PRICING THAT FLOWS THE MONEY */}
+            <section id="pricing" className="relative py-28 px-5 sm:px-8 lg:px-10 overflow-hidden">
+                <div
+                    className="absolute inset-x-0 top-0 h-[360px] pointer-events-none"
+                    style={{ background: 'radial-gradient(ellipse 65% 75% at 50% 10%, rgba(0, 159, 130, 0.22), transparent 72%)' }}
+                />
+                <div className="relative max-w-[1260px] mx-auto">
+                    <h2 className="text-[36px] sm:text-[48px] lg:text-[54px] font-bold font-display tracking-[-0.02em] mb-4">
+                        Pricing that flows the <span className="text-xub-teal">money</span>
+                    </h2>
+                    <p className="text-[16px] sm:text-[18px] text-white/85 font-light max-w-[640px] leading-[1.55] mb-10">
+                        One flow from the first investment to a verified outcome.
+                        <br className="hidden sm:block" />
+                        Each step shows what that role gets and what it gives back.
+                    </p>
+
+                    {/* Role Tabs */}
+                    <div className="flex flex-wrap gap-4 mb-16">
+                        {(['INVESTOR', 'IDEATOR', 'EXECUTOR', 'EXPERT'] as RoleKey[]).map((key) => {
+                            const active = activePricingRole === key;
+                            return (
                                 <button
-                                    key={idx}
-                                    onClick={() => setActiveTestimonial(idx)}
-                                    aria-label={`Testimonial ${idx + 1}`}
-                                    className={`h-2 rounded-full transition-all ${idx === activeTestimonial ? 'w-6 bg-xub-teal' : 'w-2 bg-white/20'}`}
-                                />
+                                    key={key}
+                                    type="button"
+                                    onClick={() => setActivePricingRole(key)}
+                                    className={`min-w-[140px] sm:min-w-[162px] px-7 py-2.5 rounded-full border text-[14px] transition-all duration-200 ${
+                                        active
+                                            ? 'border-white/75 text-xub-teal font-semibold bg-white/[0.03]'
+                                            : 'border-white/40 text-white/85 font-normal hover:border-white/70 hover:text-white'
+                                    }`}
+                                >
+                                    {pricingTabs[key].label}
+                                </button>
+                            );
+                        })}
+                    </div>
+
+                    {/* Dynamic Tab Split Content */}
+                    <AnimatePresence mode="wait">
+                        <motion.div
+                            key={activePricingRole}
+                            initial={{ opacity: 0, y: 12 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -8 }}
+                            transition={{ duration: 0.25 }}
+                            className="grid lg:grid-cols-12 gap-12 items-center min-h-[220px]"
+                        >
+                            <div className="lg:col-span-5">
+                                <div className="flex items-center gap-3 mb-3">
+                                    <span className="w-[4px] h-7 bg-white rounded-full" />
+                                    <h3 className="text-[28px] sm:text-[32px] font-bold text-xub-teal leading-none">
+                                        {currentPricing.label}
+                                    </h3>
+                                </div>
+                                <p className="text-[16px] sm:text-[18px] text-white/85 font-light leading-[1.55] max-w-[380px] mb-8">
+                                    {currentPricing.summary}
+                                </p>
+                                <button
+                                    type="button"
+                                    onClick={() => setPricingModalRole(activePricingRole)}
+                                    className="xub-detail-btn px-10 py-4 text-[16px] font-medium text-white"
+                                >
+                                    Get more details
+                                </button>
+                            </div>
+
+                            <div className="lg:col-span-7 lg:text-right">
+                                <blockquote className="text-[22px] sm:text-[27px] lg:text-[30px] font-normal leading-[1.4] tracking-[-0.01em] max-w-[660px] lg:ml-auto">
+                                    {currentPricing.quote}
+                                </blockquote>
+                            </div>
+                        </motion.div>
+                    </AnimatePresence>
+                </div>
+            </section>
+
+            {/* PAGE 9: TRUST & PROTECTION */}
+            <section className="relative py-28 px-5 sm:px-8 lg:px-10">
+                <div className="max-w-[1260px] mx-auto text-center">
+                    <h2 className="text-[36px] sm:text-[48px] lg:text-[54px] font-bold font-display tracking-[-0.02em] leading-[1.12] mb-16">
+                        Your money and your idea
+                        <br />
+                        stay <span className="text-xub-teal">protected</span>
+                    </h2>
+
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-16">
+                        {protectionPillars.map((item) => (
+                            <div key={item.title} className="px-2">
+                                <h3 className="text-[19px] font-semibold text-white mb-4">
+                                    {item.title}
+                                </h3>
+                                <p className="text-[14.5px] text-white/75 font-light leading-[1.6] max-w-[260px] mx-auto">
+                                    {item.desc}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
+
+                    <p className="text-[16px] sm:text-[18px] text-white/90 font-normal">
+                        funds sit in escrow, members are verified, projects are expert-reviewed, and pitches stay private.
+                    </p>
+                </div>
+            </section>
+
+            {/* PAGE 10: FINAL CTA & FOOTER */}
+            <section className="relative pt-24 pb-10 px-5 sm:px-8 lg:px-10 overflow-hidden">
+                {/* Decorative top-right translucent brand shapes */}
+                <img
+                    src="/xub-logo.png"
+                    alt=""
+                    aria-hidden="true"
+                    className="hidden lg:block absolute -top-24 -right-24 w-[520px] opacity-20 pointer-events-none select-none"
+                />
+                {/* Ambient bottom glow */}
+                <div
+                    className="absolute inset-x-0 bottom-0 h-[180px] pointer-events-none"
+                    style={{ background: 'radial-gradient(ellipse 45% 90% at 50% 100%, rgba(0, 159, 130, 0.16), transparent 72%)' }}
+                />
+
+                <div className="relative max-w-[1260px] mx-auto">
+                    <h2 className="text-[38px] sm:text-[50px] lg:text-[58px] font-bold font-display leading-[1.08] tracking-[-0.025em] mb-10">
+                        Ready to move from
+                        <br />
+                        <span className="text-xub-teal">idea to outcome?</span>
+                    </h2>
+
+                    <Link
+                        to="/choose-path"
+                        className="xub-cta-banner flex flex-col sm:flex-row sm:items-center justify-between gap-6 px-8 sm:px-12 py-10 mb-24 group hover:border-xub-teal/50 transition-colors"
+                    >
+                        <p className="text-[20px] sm:text-[24px] font-light text-white/95 max-w-[440px] leading-[1.4]">
+                            Choose your role and see your first step in under a minute.
+                        </p>
+                        <span className="inline-flex items-center gap-4 text-[26px] sm:text-[32px] font-bold text-xub-teal flex-shrink-0 group-hover:translate-x-1 transition-transform">
+                            <span>Get Started</span>
+                            <XubLogo size={38} showText={false} />
+                        </span>
+                    </Link>
+
+                    <footer className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-white/10 text-[14px] text-white/85">
+                        <p>© 2026 XUB. Executive Operations Unbound.</p>
+                        <div className="flex flex-wrap gap-8">
+                            {['About', 'Privacy', 'Terms', 'Contact'].map((item) => (
+                                <button
+                                    key={item}
+                                    type="button"
+                                    onClick={() => setInfoModal(item)}
+                                    className="hover:text-xub-teal transition-colors"
+                                >
+                                    {item}
+                                </button>
                             ))}
                         </div>
-                    </div>
+                    </footer>
                 </div>
             </section>
-
-            {/* Footer (Screen 01) */}
-            <footer className="py-10 px-4 bg-xub-surface/40">
-                <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                        <XubLogo size={26} />
-                        <span className="text-xs text-xub-text-muted">© 2026 XUB — Execution UnBound. All rights reserved.</span>
-                    </div>
-                    <div className="flex flex-wrap gap-6 text-sm text-xub-text-muted">
-                        <a href="#about" className="hover:text-white transition-colors">About</a>
-                        {['Blog', 'Contact', 'Terms', 'Privacy'].map((item) => (
-                            <button
-                                key={item}
-                                onClick={() => setLegalModal(item)}
-                                className="hover:text-white transition-colors"
-                            >
-                                {item}
-                            </button>
-                        ))}
-                    </div>
-                </div>
-            </footer>
 
             {/* Watch Demo Modal */}
             {showDemo && (
-                <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-                    <div className="glass-card max-w-2xl w-full p-6 sm:p-8 relative">
-                        <button onClick={() => setShowDemo(false)} className="absolute top-4 right-4 text-xub-text-muted hover:text-white">
+                <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+                    <div className="xub-pdf-card max-w-2xl w-full p-6 sm:p-8 relative border-white/15">
+                        <button onClick={() => setShowDemo(false)} className="absolute top-4 right-4 text-white/60 hover:text-white">
                             <X size={20} />
                         </button>
                         <h3 className="text-2xl font-bold font-display mb-2">XUB Platform Walkthrough</h3>
-                        <p className="text-sm text-xub-text-muted mb-6">
+                        <p className="text-sm text-white/70 mb-6">
                             Experience all four roles live using our pre-seeded demo workspace on the Sign In screen.
                         </p>
                         <div className="space-y-3 text-sm mb-6">
-                            <div className="p-3.5 rounded-[10px] bg-white/5 border border-white/10">
-                                <span className="text-xub-teal font-semibold">1. Ideator (`ideator@xub.com`):</span> Submits ideas with real-time Pitch Clarity Pre-Scoring, invites AI-matched executors, and requests milestone funds with evidence.
+                            <div className="p-3.5 rounded-[10px] bg-white/[0.04] border border-white/10">
+                                <span className="text-xub-teal font-semibold">1. Ideator (`ideator@xub.com`):</span> Submits ideas with real-time AI Pre-Scoring, invites matched executors, and requests milestone funds with evidence.
                             </div>
-                            <div className="p-3.5 rounded-[10px] bg-white/5 border border-white/10">
-                                <span className="text-xub-teal font-semibold">2. Expert (`expert@xub.com`):</span> Reviews AI pre-analysis & market briefs, scores Market Fit / Feasibility / Readiness, and approves or requests revisions.
+                            <div className="p-3.5 rounded-[10px] bg-white/[0.04] border border-white/10">
+                                <span className="text-xub-teal font-semibold">2. Expert (`expert@xub.com`):</span> Reviews AI pre-analysis &amp; market briefs, validates feasibility, and signs off before investor review.
                             </div>
-                            <div className="p-3.5 rounded-[10px] bg-white/5 border border-white/10">
-                                <span className="text-xub-teal font-semibold">3. Investor (`investor@xub.com`):</span> Commits capital into 70/30 escrow, tracks portfolio analytics, and approves AI-verified milestone releases.
+                            <div className="p-3.5 rounded-[10px] bg-white/[0.04] border border-white/10">
+                                <span className="text-xub-teal font-semibold">3. Investor (`investor@xub.com`):</span> Commits capital into 70/30 escrow, tracks portfolio progress, and approves milestone releases.
                             </div>
-                            <div className="p-3.5 rounded-[10px] bg-white/5 border border-white/10">
-                                <span className="text-xub-teal font-semibold">4. Executor (`executor@xub.com`):</span> Accepts invites to auto-generate AI Kanban tasks, checks off steps with Ask AI, and withdraws milestone payouts.
+                            <div className="p-3.5 rounded-[10px] bg-white/[0.04] border border-white/10">
+                                <span className="text-xub-teal font-semibold">4. Executor (`executor@xub.com`):</span> Works on AI-guided tasks, journals decisions, builds a verified portfolio, and receives milestone payouts.
                             </div>
                         </div>
                         <div className="flex justify-end gap-3">
@@ -388,21 +693,51 @@ export default function LandingPage() {
                 </div>
             )}
 
-            {/* Footer Info Modal */}
-            {legalModal && (
-                <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-                    <div className="glass-card max-w-lg w-full p-6 relative">
-                        <button onClick={() => setLegalModal(null)} className="absolute top-4 right-4 text-xub-text-muted hover:text-white">
+            {/* Role Pricing Details Modal */}
+            {modalPricing && pricingModalRole && (
+                <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+                    <div className="xub-pdf-card max-w-lg w-full p-6 sm:p-8 relative border-white/15">
+                        <button onClick={() => setPricingModalRole(null)} className="absolute top-4 right-4 text-white/60 hover:text-white">
                             <X size={20} />
                         </button>
-                        <h3 className="text-xl font-bold font-display mb-3">XUB — {legalModal}</h3>
-                        <p className="text-sm text-xub-text-muted leading-relaxed mb-5">
-                            {legalModal === 'Privacy' && 'XUB complies with DPDP Act data portability and minimization standards. Authenticated users can export or delete their account data anytime under Profile & Settings.'}
-                            {legalModal === 'Terms' && 'All milestone investments operate under XUB’s 70/30 escrow governance model. Capital is released strictly upon verified milestone completion and investor sign-off.'}
-                            {legalModal === 'Contact' && 'Reach the XUB team at support@xub.in for investor onboarding, expert verification credentials, or enterprise API partnerships.'}
-                            {legalModal === 'Blog' && 'Latest insights on research-driven innovation, 70/30 milestone escrow mechanics, and AI-guided execution squads coming soon.'}
+                        <span className="badge-teal">{modalPricing.label}</span>
+                        <h3 className="text-2xl font-bold font-display mt-3 mb-1">{modalPricing.detailsHeadline}</h3>
+                        <p className="text-3xl font-bold text-xub-teal mt-2 mb-1 inr-value">{modalPricing.detailsPrice}</p>
+                        <p className="text-xs text-white/65 mb-6">{modalPricing.detailsSub}</p>
+                        <ul className="space-y-2.5 text-sm text-white/85 mb-7">
+                            {modalPricing.bullets.map((b) => (
+                                <li key={b} className="flex items-start gap-2.5">
+                                    <Check size={16} className="text-xub-teal mt-0.5 flex-shrink-0" />
+                                    <span>{b}</span>
+                                </li>
+                            ))}
+                        </ul>
+                        <div className="flex justify-end gap-3">
+                            <button onClick={() => setPricingModalRole(null)} className="btn-ghost">Close</button>
+                            <Link to={`/register?role=${pricingModalRole}`} className="btn-primary text-sm">
+                                Get Started as {modalPricing.label}
+                            </Link>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Footer / Blog Info Modal */}
+            {infoModal && (
+                <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+                    <div className="xub-pdf-card max-w-lg w-full p-6 relative border-white/15">
+                        <button onClick={() => setInfoModal(null)} className="absolute top-4 right-4 text-white/60 hover:text-white">
+                            <X size={20} />
+                        </button>
+                        <h3 className="text-xl font-bold font-display mb-3">XUB — {infoModal}</h3>
+                        <p className="text-sm text-white/75 leading-relaxed mb-5">
+                            {infoModal === 'About' && 'XUB — Executive Operations Unbound brings investors, ideators, executors, and domain experts together with 70/30 escrow protection and six specialized AI engines.'}
+                            {infoModal === 'Privacy' && 'Pitches are shared under NDA and protected with identity checks. Authenticated users can export or delete their account data anytime under Profile & Settings.'}
+                            {infoModal === 'Terms' && 'Funds are held by a licensed payment partner under XUB’s 70/30 escrow governance model. Nothing is released without verified milestone completion and investor approval.'}
+                            {infoModal === 'Contact' && 'Reach the XUB team at support@xub.in for investor onboarding, expert verification credentials, or enterprise partnerships.'}
+                            {infoModal === 'Blog' && 'Insights on milestone-protected investing, AI pre-scoring, and verified execution squads are coming soon.'}
                         </p>
-                        <button onClick={() => setLegalModal(null)} className="btn-primary text-sm">Done</button>
+                        <button onClick={() => setInfoModal(null)} className="btn-primary text-sm">Done</button>
                     </div>
                 </div>
             )}

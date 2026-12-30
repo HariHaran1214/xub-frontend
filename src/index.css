@@ -4,23 +4,27 @@
 
 @layer base {
   :root {
-    --color-bg: #0A0F0F;
-    --color-surface: #0D1117;
-    --color-teal: #00C2A8;
-    --color-teal-hover: #00BFA5;
+    --color-bg: #000000;
+    --color-surface: #071010;
+    --color-teal: #00DFB7;
+    --color-teal-hover: #00C4A1;
     --color-text: #FFFFFF;
-    --color-text-muted: #A0AEC0;
+    --color-text-muted: #A3B1B0;
   }
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.15) #0A0F0F;
+    scrollbar-color: rgba(255, 255, 255, 0.15) #000000;
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 
   body {
-    background-color: #0A0F0F;
+    background-color: #000000;
     color: #FFFFFF;
-    font-family: 'Inter', 'Noto Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Poppins', 'Noto Sans', system-ui, -apple-system, sans-serif;
   }
 
   ::-webkit-scrollbar {
@@ -28,7 +32,7 @@
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #0A0F0F;
+    background: #000000;
   }
   ::-webkit-scrollbar-thumb {
     background: rgba(255, 255, 255, 0.15);
@@ -142,9 +146,69 @@
   }
 
   .inr-value {
-    font-family: 'Inter', 'Noto Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Poppins', 'Noto Sans', system-ui, -apple-system, sans-serif;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.01em;
+  }
+
+  /* PDF Design System Surfaces */
+  .xub-pdf-card {
+    background: linear-gradient(180deg, rgba(6, 20, 20, 0.92) 0%, rgba(11, 29, 28, 0.85) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+  }
+
+  .xub-role-card {
+    background: linear-gradient(180deg, rgba(7, 16, 16, 0.95) 0%, rgba(2, 6, 6, 0.98) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+
+  .xub-role-card:hover {
+    border-color: rgba(0, 223, 183, 0.55);
+    box-shadow: 0 0 32px rgba(0, 223, 183, 0.10);
+    transform: translateY(-2px);
+  }
+
+  .xub-role-card-inner {
+    background: linear-gradient(180deg, rgba(16, 36, 35, 0.72) 0%, rgba(6, 14, 14, 0.65) 100%);
+    border-radius: 10px;
+  }
+
+  .xub-ask-pill {
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.95) 0%, rgba(6, 28, 28, 0.95) 55%, rgba(14, 42, 42, 0.92) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.58);
+    box-shadow: 0 0 40px rgba(0, 194, 168, 0.08);
+  }
+
+  .xub-demo-pill {
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.95) 0%, rgba(10, 32, 32, 0.95) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .xub-demo-pill:hover {
+    border-color: rgba(0, 223, 183, 0.8);
+    box-shadow: 0 0 20px rgba(0, 223, 183, 0.22);
+  }
+
+  .xub-detail-btn {
+    background: linear-gradient(180deg, rgba(6, 22, 22, 0.98) 0%, rgba(14, 44, 44, 0.92) 100%);
+    border: 1px solid rgba(0, 223, 183, 0.16);
+    border-radius: 10px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .xub-detail-btn:hover {
+    border-color: rgba(0, 223, 183, 0.55);
+    box-shadow: 0 0 22px rgba(0, 223, 183, 0.18);
+  }
+
+  .xub-cta-banner {
+    background: linear-gradient(90deg, rgba(16, 38, 38, 0.92) 0%, rgba(6, 28, 28, 0.88) 45%, rgba(0, 0, 0, 0.92) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 16px;
   }
 }
 

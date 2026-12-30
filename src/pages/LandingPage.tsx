@@ -278,7 +278,7 @@ export default function LandingPage() {
     const modalPricing = pricingModalRole ? pricingTabs[pricingModalRole] : null;
 
     return (
-        <div className="min-h-screen bg-black text-white overflow-x-hidden font-sans">
+        <div className="min-h-screen w-full max-w-full bg-black text-white overflow-x-clip font-sans">
             <Navbar
                 activeSection={activeSection}
                 onDemoClick={() => setShowDemo(true)}
@@ -286,7 +286,7 @@ export default function LandingPage() {
             />
 
             {/* PAGE 1: HERO & STATS BAR */}
-            <section id="home" className="relative pt-[104px] pb-12 px-5 sm:px-10 lg:px-[81px] min-h-screen flex flex-col justify-between">
+            <section id="home" className="relative pt-[96px] lg:pt-[104px] pb-12 px-5 sm:px-10 lg:px-[81px] min-h-screen flex flex-col justify-between">
                 {/* Ambient emerald top glow behind navbar (PDF-matched) */}
                 <div
                     className="absolute inset-x-0 top-0 h-[380px] pointer-events-none"
@@ -298,42 +298,44 @@ export default function LandingPage() {
                     style={{ background: 'radial-gradient(ellipse 46% 52% at 50% 50%, #00514A 0%, #00312B 36%, #001B16 64%, transparent 82%)' }}
                 />
 
-                <div className="relative max-w-[1440px] w-full mx-auto my-auto grid lg:grid-cols-12 gap-12 lg:gap-8 items-center py-8">
+                <div className="relative max-w-[1440px] w-full mx-auto my-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center py-6 lg:py-8">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
-                        className="lg:col-span-6"
+                        className="lg:col-span-6 min-w-0 w-full"
                     >
-                        <h1 className="text-[44px] sm:text-[54px] lg:text-[60px] font-bold font-display leading-[1.0] tracking-[-0.02em] mb-7">
+                        <h1 className="text-[40px] sm:text-[54px] lg:text-[60px] font-bold font-display leading-[1.04] lg:leading-[1.0] tracking-[-0.02em] mb-6 lg:mb-7">
                             Where ideas
                             <br />
                             become
                             <br />
                             <span className="text-xub-teal">outcomes</span>.
                         </h1>
-                        <p className="text-[17px] sm:text-[20px] text-white/90 font-light max-w-[530px] leading-[1.45] mb-10">
+                        <p className="text-[16px] sm:text-[20px] text-white/90 font-light w-full max-w-[530px] leading-[1.5] lg:leading-[1.45] mb-8 lg:mb-10">
                             XUB brings investors, ideators, and executors onto one platform. Funds sit in escrow and move only when an expert-verified milestone is complete.
                         </p>
 
                         <form
                             onSubmit={handleAskUnbound}
-                            className="xub-ask-pill rounded-full flex items-center gap-3.5 pl-6 pr-4 py-4 max-w-[535px] mb-5 relative"
+                            className="xub-ask-pill rounded-full flex items-center gap-3 pl-4 sm:pl-6 pr-3 sm:pr-4 py-3 sm:py-4 w-full max-w-[535px] mb-5 relative"
                         >
-                            <XubLogo size={26} showText={false} />
+                            <XubLogo size={24} showText={false} />
                             <div className="relative flex-1 min-w-0">
                                 {!askPrompt && (
-                                    <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center text-[15px] whitespace-nowrap select-none">
+                                    <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center text-[14px] sm:text-[15px] whitespace-nowrap select-none">
                                         <span className="text-white font-medium mr-1.5">Ask</span>
                                         <span className="text-white/60 italic font-light">Unbound AI</span>
                                     </span>
                                 )}
                                 <input
+                                    id="ask-unbound-ai"
+                                    name="ask-unbound-ai"
                                     type="text"
                                     value={askPrompt}
                                     onChange={(e) => setAskPrompt(e.target.value)}
                                     aria-label="Ask Unbound AI"
-                                    className="w-full bg-transparent text-[15px] text-white focus:outline-none min-w-0"
+                                    className="w-full bg-transparent text-[14px] sm:text-[15px] text-white focus:outline-none min-w-0"
                                 />
                             </div>
                             <button
@@ -345,7 +347,7 @@ export default function LandingPage() {
                             </button>
                         </form>
 
-                        <p className="text-[15px] text-white/85 font-light pl-1">
+                        <p className="text-[13px] sm:text-[15px] text-white/85 font-light pl-1">
                             Free to join. Identity-verified members only.
                         </p>
                     </motion.div>
@@ -354,17 +356,17 @@ export default function LandingPage() {
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 0.7, delay: 0.1 }}
-                        className="lg:col-span-6 flex items-center justify-center lg:justify-end"
+                        className="lg:col-span-6 min-w-0 w-full flex items-center justify-center lg:justify-end"
                     >
-                        <div className="relative flex items-center justify-center">
+                        <div className="relative flex items-center justify-center w-full max-w-[470px]">
                             <div
-                                className="absolute w-[380px] h-[380px] sm:w-[460px] sm:h-[460px] rounded-full pointer-events-none"
+                                className="absolute w-[240px] h-[240px] sm:w-[380px] sm:h-[380px] lg:w-[460px] lg:h-[460px] rounded-full pointer-events-none"
                                 style={{ background: 'radial-gradient(circle, rgba(0, 159, 130, 0.14) 0%, transparent 68%)' }}
                             />
                             <img
                                 src="/xub-logo.png"
                                 alt="XUB Brand Mark"
-                                className="relative w-[300px] sm:w-[390px] lg:w-[470px] h-auto object-contain select-none"
+                                className="relative w-[220px] sm:w-[360px] lg:w-[470px] max-w-full h-auto object-contain select-none"
                                 draggable={false}
                             />
                         </div>
@@ -372,18 +374,18 @@ export default function LandingPage() {
                 </div>
 
                 {/* Live Stats Row */}
-                <div className="relative max-w-[1280px] w-full mx-auto pt-10 pb-5">
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-y-5 md:divide-x divide-white/75 text-center items-center">
-                        <div className="px-4 py-2.5 text-[17px] sm:text-[20px] text-white font-normal">
+                <div className="relative max-w-[1280px] w-full mx-auto pt-8 lg:pt-10 pb-4 lg:pb-5">
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-y-4 md:divide-x divide-white/75 text-center items-center">
+                        <div className="px-2 sm:px-4 py-2 text-[14px] sm:text-[18px] lg:text-[20px] text-white font-normal">
                             {stats.projectsFunded}+ Projects Funded
                         </div>
-                        <div className="px-4 py-2.5 text-[17px] sm:text-[20px] text-white font-normal">
+                        <div className="px-2 sm:px-4 py-2 text-[14px] sm:text-[18px] lg:text-[20px] text-white font-normal">
                             {stats.investorsActive}+ Investors Active
                         </div>
-                        <div className="px-4 py-2.5 text-[17px] sm:text-[20px] text-white font-normal">
+                        <div className="px-2 sm:px-4 py-2 text-[14px] sm:text-[18px] lg:text-[20px] text-white font-normal">
                             {stats.executorsHired}+ Executors Evaluated
                         </div>
-                        <div className="px-4 py-2.5 text-[17px] sm:text-[20px] text-white font-normal">
+                        <div className="px-2 sm:px-4 py-2 text-[14px] sm:text-[18px] lg:text-[20px] text-white font-normal">
                             {stats.ideasValidated}+ Ideas Validated
                         </div>
                     </div>
@@ -397,7 +399,7 @@ export default function LandingPage() {
                         Powered by <span className="text-xub-teal">Trust</span> &amp; <span className="text-xub-teal">Intelligence</span>
                     </h2>
 
-                    <div className="grid md:grid-cols-3 gap-6 mb-16">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
                         {trustFeatures.map((feat) => (
                             <div
                                 key={feat.title}
@@ -428,24 +430,24 @@ export default function LandingPage() {
                 />
                 <div className="relative max-w-[1180px] mx-auto text-center">
                     <h2 className="text-[36px] sm:text-[48px] lg:text-[60px] leading-[1.08] font-bold font-display tracking-[-0.02em] mb-14">
-                        Six Specialized <span className="text-xub-teal">AI Engines</span>
+                        Six Specialized <span className="text-xub-teal whitespace-nowrap">AI Engines</span>
                     </h2>
 
-                    <div className="flex flex-wrap justify-center gap-4 mb-4">
+                    <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-3 sm:mb-4">
                         {aiEnginesRow1.map((name) => (
                             <span
                                 key={name}
-                                className="px-8 py-3.5 rounded-full border border-white/55 text-[17px] sm:text-[20px] text-white/95 font-normal bg-black/50"
+                                className="px-5 sm:px-8 py-2.5 sm:py-3.5 rounded-full border border-white/55 text-[14px] sm:text-[20px] text-white/95 font-normal bg-black/50"
                             >
                                 {name}
                             </span>
                         ))}
                     </div>
-                    <div className="flex flex-wrap justify-center gap-4 mb-16">
+                    <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-14 sm:mb-16">
                         {aiEnginesRow2.map((name) => (
                             <span
                                 key={name}
-                                className="px-8 py-3.5 rounded-full border border-white/55 text-[17px] sm:text-[20px] text-white/95 font-normal bg-black/50"
+                                className="px-5 sm:px-8 py-2.5 sm:py-3.5 rounded-full border border-white/55 text-[14px] sm:text-[20px] text-white/95 font-normal bg-black/50"
                             >
                                 {name}
                             </span>
@@ -469,7 +471,7 @@ export default function LandingPage() {
                         Choose Your <span className="text-xub-teal">Path.</span>
                     </h2>
 
-                    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
                         {roleCards.map((role) => (
                             <div key={role.id} className="xub-role-card p-3.5 flex flex-col justify-between">
                                 <div>
@@ -521,13 +523,13 @@ export default function LandingPage() {
                         Pricing that follows the <span className="text-xub-teal">money</span>
                     </h2>
                     <p className="text-[17px] sm:text-[20px] text-white/85 font-light max-w-[660px] leading-[1.45] mb-10">
-                        One flow from the first investment to a verified outcome.
+                        One flow from the first investment to a verified outcome.{' '}
                         <br className="hidden sm:block" />
                         Each step shows what that role gets and what it gives back.
                     </p>
 
                     {/* Role Tabs */}
-                    <div className="flex flex-wrap gap-4 mb-16">
+                    <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-3 sm:gap-4 mb-12 sm:mb-16">
                         {(['INVESTOR', 'IDEATOR', 'EXECUTOR', 'EXPERT'] as RoleKey[]).map((key) => {
                             const active = activePricingRole === key;
                             return (
@@ -535,7 +537,7 @@ export default function LandingPage() {
                                     key={key}
                                     type="button"
                                     onClick={() => setActivePricingRole(key)}
-                                    className={`min-w-[152px] sm:min-w-[172px] px-7 py-2.5 rounded-full border text-[17px] transition-all duration-200 ${
+                                    className={`w-full sm:w-auto sm:min-w-[172px] px-5 sm:px-7 py-2.5 rounded-full border text-[15px] sm:text-[17px] transition-all duration-200 ${
                                         active
                                             ? 'border-white/75 text-xub-teal font-semibold bg-white/[0.03]'
                                             : 'border-white/40 text-white/85 font-normal hover:border-white/70 hover:text-white'
@@ -555,9 +557,9 @@ export default function LandingPage() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -8 }}
                             transition={{ duration: 0.25 }}
-                            className="grid lg:grid-cols-12 gap-12 items-center min-h-[220px]"
+                            className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center min-h-[220px]"
                         >
-                            <div className="lg:col-span-5">
+                            <div className="lg:col-span-5 min-w-0">
                                 <div className="flex items-center gap-3 mb-3">
                                     <span className="w-[4px] h-7 bg-white rounded-full" />
                                     <h3 className="text-[30px] font-bold text-xub-teal leading-none">
@@ -576,7 +578,7 @@ export default function LandingPage() {
                                 </button>
                             </div>
 
-                            <div className="lg:col-span-7 lg:text-right">
+                            <div className="lg:col-span-7 min-w-0 lg:text-right">
                                 <blockquote className="text-[21px] sm:text-[25px] font-normal leading-[1.38] tracking-[-0.01em] max-w-[660px] lg:ml-auto">
                                     {currentPricing.quote}
                                 </blockquote>
@@ -595,13 +597,13 @@ export default function LandingPage() {
                         stay <span className="text-xub-teal">protected</span>
                     </h2>
 
-                    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-16">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-16">
                         {protectionPillars.map((item) => (
                             <div key={item.title} className="px-2">
                                 <h3 className="text-[20px] font-semibold text-white mb-4">
                                     {item.title}
                                 </h3>
-                                <p className="text-[15px] text-white/75 font-light leading-[1.55] max-w-[260px] mx-auto">
+                                <p className="text-[15px] text-white/75 font-light leading-[1.55] max-w-[270px] mx-auto" style={{ textWrap: 'balance' } as React.CSSProperties}>
                                     {item.desc}
                                 </p>
                             </div>
@@ -744,7 +746,9 @@ export default function LandingPage() {
                             {infoModal === 'Contact' && 'Reach the XUB team at support@xub.in for investor onboarding, expert verification credentials, or enterprise partnerships.'}
                             {infoModal === 'Blog' && 'Insights on milestone-protected investing, AI pre-scoring, and verified execution squads are coming soon.'}
                         </p>
-                        <button onClick={() => setInfoModal(null)} className="btn-primary text-sm">Done</button>
+                        <div className="flex justify-end">
+                            <button onClick={() => setInfoModal(null)} className="btn-primary text-sm">Done</button>
+                        </div>
                     </div>
                 </div>
             )}

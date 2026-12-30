@@ -143,8 +143,8 @@ export default function Navbar({ onDemoClick, onBlogClick, activeSection }: Navb
         <nav className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-md transition-colors ${!isAuthenticated ? 'bg-black/25 border-b border-white/[0.04]' : 'bg-xub-bg/90 border-b border-white/10'}`}>
             <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-[81px]">
                 <div className="flex items-center justify-between h-[84px] lg:h-[104px]">
-                    <Link to={isAuthenticated ? dashboardHome : '/'} className="flex items-center">
-                        <XubLogo size={40} />
+                    <Link to={isAuthenticated ? dashboardHome : '/'} className="flex items-center flex-shrink-0">
+                        <XubLogo size={34} />
                     </Link>
 
                     <div className="hidden md:flex items-center gap-6 lg:gap-11">

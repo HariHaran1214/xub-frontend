@@ -19,12 +19,14 @@
 
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
     background-color: #000000;
     color: #FFFFFF;
     font-family: 'Poppins', 'Noto Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
   }
 
   ::-webkit-scrollbar {

@@ -286,17 +286,7 @@ export default function LandingPage() {
             />
 
             {/* PAGE 1: HERO & STATS BAR */}
-            <section id="home" className="relative pt-[96px] lg:pt-[104px] pb-12 px-5 sm:px-10 lg:px-[81px] min-h-screen flex flex-col justify-between">
-                {/* Ambient emerald top glow behind navbar (PDF-matched) */}
-                <div
-                    className="absolute inset-x-0 top-0 h-[380px] pointer-events-none"
-                    style={{ background: 'radial-gradient(ellipse 52% 90% at 50% 0%, rgba(0, 72, 65, 0.78) 0%, rgba(0, 38, 34, 0.48) 46%, transparent 80%)' }}
-                />
-                {/* Seamless ambient emerald bottom glow centered behind stats row (#00514A -> #00312B -> transparent) */}
-                <div
-                    className="absolute inset-x-0 -bottom-[90px] h-[340px] pointer-events-none"
-                    style={{ background: 'radial-gradient(ellipse 46% 52% at 50% 50%, #00514A 0%, #00312B 36%, #001B16 64%, transparent 82%)' }}
-                />
+            <section id="home" className="relative pt-[78px] pb-12 px-5 sm:px-10 lg:px-[81px] min-h-screen flex flex-col justify-between bg-black">
 
                 <div className="relative max-w-[1440px] w-full mx-auto my-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center py-6 lg:py-8">
                     <motion.div
@@ -359,10 +349,6 @@ export default function LandingPage() {
                         className="lg:col-span-6 min-w-0 w-full flex items-center justify-center lg:justify-end"
                     >
                         <div className="relative flex items-center justify-center w-full max-w-[470px]">
-                            <div
-                                className="absolute w-[240px] h-[240px] sm:w-[380px] sm:h-[380px] lg:w-[460px] lg:h-[460px] rounded-full pointer-events-none"
-                                style={{ background: 'radial-gradient(circle, rgba(0, 159, 130, 0.14) 0%, transparent 68%)' }}
-                            />
                             <img
                                 src="/xub-logo.png"
                                 alt="XUB Brand Mark"
@@ -423,11 +409,7 @@ export default function LandingPage() {
             </section>
 
             {/* PAGE 3: OUR AI */}
-            <section id="our-ai" className="relative py-32 px-5 sm:px-10 lg:px-[81px]">
-                <div
-                    className="absolute inset-x-0 -bottom-[110px] h-[340px] pointer-events-none"
-                    style={{ background: 'radial-gradient(ellipse 46% 52% at 50% 50%, #004E47 0%, #002F2A 38%, #001814 66%, transparent 84%)' }}
-                />
+            <section id="our-ai" className="relative py-32 px-5 sm:px-10 lg:px-[81px] bg-black">
                 <div className="relative max-w-[1180px] mx-auto text-center">
                     <h2 className="text-[36px] sm:text-[48px] lg:text-[60px] leading-[1.08] font-bold font-display tracking-[-0.02em] mb-14">
                         Six Specialized <span className="text-xub-teal whitespace-nowrap">AI Engines</span>
@@ -461,11 +443,7 @@ export default function LandingPage() {
             </section>
 
             {/* PAGE 4: ROLE — CHOOSE YOUR PATH */}
-            <section id="role" className="relative py-28 px-5 sm:px-10 lg:px-[81px]">
-                <div
-                    className="absolute inset-x-0 -bottom-[120px] h-[320px] pointer-events-none"
-                    style={{ background: 'radial-gradient(ellipse 48% 52% at 50% 50%, #004E47 0%, #002F2A 38%, #001814 66%, transparent 84%)' }}
-                />
+            <section id="role" className="relative py-28 px-5 sm:px-10 lg:px-[81px] bg-black">
                 <div className="relative max-w-[1280px] mx-auto">
                     <h2 className="text-[36px] sm:text-[48px] lg:text-[60px] leading-[1.05] font-bold font-display tracking-[-0.02em] mb-14">
                         Choose Your <span className="text-xub-teal">Path.</span>
@@ -513,11 +491,7 @@ export default function LandingPage() {
             </section>
 
             {/* PAGES 5–8: PRICING THAT FOLLOWS THE MONEY */}
-            <section id="pricing" className="relative py-28 px-5 sm:px-10 lg:px-[81px]">
-                <div
-                    className="absolute inset-x-0 -top-[60px] h-[440px] pointer-events-none"
-                    style={{ background: 'radial-gradient(ellipse 62% 58% at 50% 42%, #004A43 0%, #002A26 42%, transparent 80%)' }}
-                />
+            <section id="pricing" className="relative py-28 px-5 sm:px-10 lg:px-[81px] bg-black">
                 <div className="relative max-w-[1280px] mx-auto">
                     <h2 className="text-[36px] sm:text-[48px] lg:text-[60px] leading-[1.08] font-bold font-display tracking-[-0.02em] mb-4">
                         Pricing that follows the <span className="text-xub-teal">money</span>
@@ -624,11 +598,6 @@ export default function LandingPage() {
                     alt=""
                     aria-hidden="true"
                     className="hidden lg:block absolute -top-24 -right-24 w-[520px] opacity-20 pointer-events-none select-none"
-                />
-                {/* Ambient bottom glow */}
-                <div
-                    className="absolute inset-x-0 bottom-0 h-[240px] pointer-events-none"
-                    style={{ background: 'radial-gradient(ellipse 46% 95% at 50% 100%, #004E47 0%, #002F2A 38%, #001814 66%, transparent 86%)' }}
                 />
 
                 <div className="relative max-w-[1280px] mx-auto">
